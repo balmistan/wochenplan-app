@@ -40,4 +40,4 @@ jobs:
           SSH_USER: ${{ secrets.THEORY7_SSH_USER }}
           SSH_PORT: ${{ secrets.THEORY7_SSH_PORT }}
         run: |
-          scp -i ~/.ssh/theory7_key -P "$SSH_PORT" -r dist/. "$SSH_USER@$SSH_HOST:/domains/balmistan.de/public_html/"
+          scp -i ~/.ssh/theory7_key -P "$SSH_PORT" -r dist/. "$SSH_USER@$SSH_HOST:domains/balmistan.de/public_html/"
