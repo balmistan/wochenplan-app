@@ -253,6 +253,17 @@ function App() {
     event.target.value = '';
   }
 
+  function updateGeneralData(field, value) {
+    if (!data) return;
+
+    const nextData = cloneData(data);
+    nextData[field] = String(value ?? '');
+    setData(nextData);
+    updateJsonText(nextData);
+    setHasUnsavedChanges(true);
+    setStatus('Allgemeine Daten geändert. Noch nicht gespeichert.');
+  }
+
   function updateInfoPart(part, value) {
     if (!data) return;
 
@@ -548,6 +559,35 @@ function App() {
 
       {data && (
         <>
+          <section className="panel info-editor-panel">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">ALLGEMEINE DATEN</p>
+                <h2>Version und Arbeitsort</h2>
+              </div>
+            </div>
+            <div className="edit-grid">
+              <div className="field">
+                <label htmlFor="plan-version">Version</label>
+                <input
+                  id="plan-version"
+                  type="text"
+                  value={String(data.version ?? '')}
+                  onChange={event => updateGeneralData('version', event.target.value)}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="plan-arbeitsort">Arbeitsort</label>
+                <input
+                  id="plan-arbeitsort"
+                  type="text"
+                  value={String(data['arbeit-ort'] ?? '')}
+                  onChange={event => updateGeneralData('arbeit-ort', event.target.value)}
+                />
+              </div>
+            </div>
+          </section>
+
           <section className="toolbar panel">
             <DaySelector
               availableDays={availableDays}
