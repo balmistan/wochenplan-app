@@ -64,3 +64,5 @@ jobs:
 
             Le modifiche vengono proposte separatamente e non aggiornano direttamente `main`.
             Il workflow esegue audit, test, lint e build prima di aprire o aggiornare questa Pull Request.
+          enable-pull-request-automerge: true
+          merge-method: squash
