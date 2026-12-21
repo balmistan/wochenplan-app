@@ -1,0 +1,74 @@
+name: Automated npm security maintenance
+
+on:
+  schedule:
+    # 05:00 UTC on Mondays (06:00 in Germany during standard time).
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: automated-npm-security-maintenance
+  cancel-in-progress: false
+
+jobs:
+  audit-fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Apply compatible security updates
+        run: npm audit fix
+
+      - name: Check for remaining high or critical vulnerabilities
+        run: npm audit --audit-level=high
+
+      - name: Run tests
+        run: npm test
+
+      - name: Check code style
+        run: npm run lint
+
+      - name: Build application
+        run: npm run build
+
+      - name: Open or update maintenance pull request
+        id: cpr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: main
+          branch: maintenance/npm-audit-fix
+          delete-branch: true
+          add-paths: |
+            package.json
+            package-lock.json
+          commit-message: "chore: apply npm security updates"
+          title: "chore: weekly npm security updates"
+          body: |
+            GitHub Actions ha eseguito automaticamente `npm audit fix`.
+
+            Le modifiche vengono proposte separatamente e non aggiornano direttamente `main`.
+            Il workflow esegue audit, test, lint e build prima di aprire o aggiornare questa Pull Request.
+
+      - name: Enable automatic squash merge
+        if: steps.cpr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
+        run: gh pr merge "$PR_NUMBER" --auto --squash --repo "$GITHUB_REPOSITORY"
