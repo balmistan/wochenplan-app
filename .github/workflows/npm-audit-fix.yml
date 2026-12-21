@@ -48,6 +48,7 @@ jobs:
         run: npm run build
 
       - name: Open or update maintenance pull request
+        id: cpr
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -64,5 +65,10 @@ jobs:
 
             Le modifiche vengono proposte separatamente e non aggiornano direttamente `main`.
             Il workflow esegue audit, test, lint e build prima di aprire o aggiornare questa Pull Request.
-          enable-pull-request-automerge: true
-          merge-method: squash
+
+      - name: Enable automatic squash merge
+        if: steps.cpr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
+        run: gh pr merge "$PR_NUMBER" --auto --squash --repo "$GITHUB_REPOSITORY"
