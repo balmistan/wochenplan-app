@@ -13,6 +13,7 @@ import FileActions from './components/FileActions';
 import VersionList from './components/VersionList';
 import JsonEditorPanel from './components/JsonEditorPanel';
 import PrivacyNotice from './components/PrivacyNotice';
+import EditorHelp from './components/EditorHelp';
 
 import {
   DAYS,
@@ -540,6 +541,8 @@ function App() {
       </div>
 
       <div className="status-bar" role="status">{status}</div>
+
+      <EditorHelp />
 
       <FileActions
         onFileChange={handleFileChange}
