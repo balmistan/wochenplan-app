@@ -7,7 +7,7 @@
         "INFO MONTAG TABELLE 1 : Wareneingang und Einlagerung"
       ],
       [
-        "1",
+        "1*2",
         "Lieferungen annehmen und Lieferschein prüfen",
         [
           "07:00-08:00",
@@ -17,7 +17,7 @@
         "201"
       ],
       [
-        "2",
+        "",
         "Waren auf Menge und Beschädigungen kontrollieren",
         [
           "08:00-09:00",
