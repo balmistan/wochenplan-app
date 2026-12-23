@@ -8,6 +8,7 @@ function wochenplanSinglePagePlugin() {
   const wochenplanCss = readFileSync(resolve(process.cwd(), 'public/css/wochenplan.css'), 'utf8')
   const wochenplanJs = readFileSync(resolve(process.cwd(), 'public/js/wochenplan.js'), 'utf8')
   const manualHtml = readFileSync(resolve(process.cwd(), 'public/anleitung/index.html'), 'utf8')
+  const privacyHtml = readFileSync(resolve(process.cwd(), 'public/datenschutz.html'), 'utf8')
   const bodyMatch = wochenplanHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
 
   if (!bodyMatch) {
@@ -24,17 +25,24 @@ function wochenplanSinglePagePlugin() {
     enforce: 'pre',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const pathname = new URL(req.url || '/', 'http://localhost').pathname;
+        const pathname = new URL(req.url || '/', 'http://localhost').pathname
 
         if ((pathname === '/anleitung' || pathname === '/anleitung/') && (req.method === 'GET' || req.method === 'HEAD')) {
-          res.statusCode = 200;
-          res.setHeader('Content-Type', 'text/html; charset=utf-8');
-          res.end(req.method === 'HEAD' ? undefined : manualHtml);
-          return;
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(req.method === 'HEAD' ? undefined : manualHtml)
+          return
         }
 
-        next();
-      });
+        if (pathname === '/datenschutz' || pathname === '/datenschutz.html') {
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(req.method === 'HEAD' ? undefined : privacyHtml)
+          return
+        }
+
+        next()
+      })
     },
     generateBundle() {
       const assets = [
@@ -52,6 +60,12 @@ function wochenplanSinglePagePlugin() {
         source: manualHtml,
       })
 
+      this.emitFile({
+        type: 'asset',
+        fileName: 'datenschutz.html',
+        source: privacyHtml,
+      })
+
       for (const [fileName, filePath] of assets) {
         this.emitFile({
           type: 'asset',
@@ -63,29 +77,25 @@ function wochenplanSinglePagePlugin() {
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        const styles = `<style id="wochenplan-viewer-styles" media="not all">\n${wochenplanCss}\n</style>`
-        const viewer = `<div id="wochenplan-viewer" hidden>${viewerMarkup}</div>
-<script>
-(() => {
-  if (new URLSearchParams(window.location.search).get('edit') === '1') return;
-
-  const viewer = document.getElementById('wochenplan-viewer');
-  if (!viewer) return;
-
-  viewer.hidden = false;
-
-  const viewerStyles = document.getElementById('wochenplan-viewer-styles');
-  if (viewerStyles) {
-    document.head.appendChild(viewerStyles);
-    viewerStyles.media = 'all';
-  }
-
-  ${wochenplanJs}
-})();
-</script>`
+        const styles = '<style id="wochenplan-viewer-styles" media="not all">\n' + wochenplanCss + '\n</style>'
+        const viewer = '<div id="wochenplan-viewer" hidden>' + viewerMarkup + '</div>\n' +
+'<script>\n' +
+'(() => {\n' +
+'  if (new URLSearchParams(window.location.search).get("edit") === "1") return;\n' +
+'  const viewer = document.getElementById("wochenplan-viewer");\n' +
+'  if (!viewer) return;\n' +
+'  viewer.hidden = false;\n' +
+'  const viewerStyles = document.getElementById("wochenplan-viewer-styles");\n' +
+'  if (viewerStyles) {\n' +
+'    document.head.appendChild(viewerStyles);\n' +
+'    viewerStyles.media = "all";\n' +
+'  }\n' +
+'  ' + wochenplanJs + '\n' +
+'})();\n' +
+'</script>'
 
         return html
-          .replace('</head>', `${styles}\n</head>`)
+          .replace('</head>', styles + '\n</head>')
           .replace('<!-- Wochenplan_VIEWER -->', viewer)
       },
     },

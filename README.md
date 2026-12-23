@@ -96,15 +96,17 @@ Dependabot prüft npm-Abhängigkeiten und GitHub-Actions-Versionen wöchentlich 
 
 ## Datenschutz und Datenspeicherung
 
-Die ausgewählten JSON-Dateien werden clientseitig im Browser verarbeitet. Die Anwendung enthält keine Funktion, die ausgewählte JSON-Dateien an einen App-Server hochlädt. Gespeicherte Versionen liegen lokal in IndexedDB; die Übergabe zwischen Viewer und Editor verwendet lokalen Web Storage.
+Die ausgewählten JSON-Dateien werden clientseitig im Browser verarbeitet. Die Anwendung enthält keine Funktion, die ausgewählte JSON-Dateien an einen App-Server hochlädt. Gespeicherte Versionen liegen lokal in IndexedDB; der Viewer verwendet zusätzlich localStorage. Die Übergabe zwischen Viewer und Editor erfolgt lokal über Web Storage.
 
-**Wichtig:** Browser- bzw. Website-Daten können gelöscht werden. Dadurch können lokal gespeicherte Daten und Versionen verloren gehen. Sie werden bei einem Browser- oder Gerätewechsel nicht automatisch übertragen. IndexedDB ist kein Ersatz für ein externes Backup. Exportiere wichtige Daten deshalb regelmäßig über **„JSON herunterladen“** und bewahre die Sicherung getrennt auf.
+**Wichtig:** Die Anwendung verschlüsselt diese lokalen Daten nicht zusätzlich. Personen mit entsprechendem Zugriff auf das Gerät oder Browser-Profil können unter Umständen auf sie zugreifen. Browser- bzw. Website-Daten können gelöscht werden; dadurch können lokal gespeicherte Daten und Versionen verloren gehen. Sie werden bei einem Browser- oder Gerätewechsel nicht automatisch durch die Anwendung übertragen. IndexedDB ist kein Ersatz für ein externes Backup.
 
-Der Webserver, der die Anwendung bereitstellt, kann unabhängig davon übliche technische Zugriffsdaten zu Seitenaufrufen verarbeiten. Diese Anwendungsaussage ersetzt keine Prüfung der Hosting- und Serverkonfiguration.
+Beim Aufruf der Website können unabhängig von der Anwendung technische Verbindungsdaten durch den Webserver bzw. Hosting-Anbieter verarbeitet werden. Umfang und Speicherdauer lassen sich nicht allein aus dem Anwendungscode ableiten.
+
+Die ausführlichen [Hinweise zu Datenschutz und Datensicherheit](./docs/datenschutz.md) beschreiben auch die Grenzen der lokalen Speicherung und Punkte, die Unternehmen vor dem Einsatz prüfen sollten. Diese technischen Anwendungshinweise ersetzen keine vollständige Datenschutzerklärung des Website-Betreibers.
 
 ## PWA und Offline-Nutzung
 
-Die Anwendung enthält ein Web-App-Manifest und einen Service Worker. Der Service Worker speichert App-Ressourcen für die Offline-Nutzung zwischen. Die Offline-Funktion sollte nach jeder Bereitstellung auf den tatsächlich verwendeten Geräten getestet werden; insbesondere können Browser- und Hosting-Konfigurationen das Verhalten beeinflussen.
+Die Anwendung enthält ein Web-App-Manifest und einen Service Worker. Der Service Worker speichert App-Ressourcen für die Offline-Nutzung zwischen. Er verarbeitet nur GET-Anfragen derselben Herkunft (Origin); lokal geöffnete JSON-Dateien werden dadurch nicht als Anwendungsdaten an den Webserver übertragen. Die Offline-Funktion sollte nach jeder Bereitstellung auf den tatsächlich verwendeten Geräten getestet werden; insbesondere können Browser- und Hosting-Konfigurationen das Verhalten beeinflussen.
 
 ## Lizenz
 
