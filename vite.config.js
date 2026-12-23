@@ -9,14 +9,14 @@ function wochenplanSinglePagePlugin() {
   const wochenplanJs = readFileSync(resolve(process.cwd(), 'public/js/wochenplan.js'), 'utf8')
   const manualHtml = readFileSync(resolve(process.cwd(), 'public/anleitung/index.html'), 'utf8')
   const privacyHtml = readFileSync(resolve(process.cwd(), 'public/datenschutz.html'), 'utf8')
-  const bodyMatch = wochenplanHtml.match(/<body[^>]*>([\\s\\S]*?)<\\/body>/i)
+  const bodyMatch = wochenplanHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
 
   if (!bodyMatch) {
     throw new Error('The Wochenplan viewer HTML does not contain a body element.')
   }
 
   const viewerMarkup = bodyMatch[1].replace(
-    /<script\\b[^>]*src=["'][^"']*wochenplan\\.js["'][^>]*>\\s*<\\/script>/i,
+    /<script\b[^>]*src=["'][^"']*wochenplan\.js["'][^>]*>\s*<\/script>/i,
     ''
   )
 
@@ -77,29 +77,25 @@ function wochenplanSinglePagePlugin() {
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        const styles = `<style id="wochenplan-viewer-styles" media="not all">\\n${wochenplanCss}\\n</style>`
-        const viewer = `<div id="wochenplan-viewer" hidden>${viewerMarkup}</div>
-<script>
-(() => {
-  if (new URLSearchParams(window.location.search).get('edit') === '1') return;
-
-  const viewer = document.getElementById('wochenplan-viewer');
-  if (!viewer) return;
-
-  viewer.hidden = false;
-
-  const viewerStyles = document.getElementById('wochenplan-viewer-styles');
-  if (viewerStyles) {
-    document.head.appendChild(viewerStyles);
-    viewerStyles.media = 'all';
-  }
-
-  ${wochenplanJs}
-})();
-</script>`
+        const styles = '<style id="wochenplan-viewer-styles" media="not all">\n' + wochenplanCss + '\n</style>'
+        const viewer = '<div id="wochenplan-viewer" hidden>' + viewerMarkup + '</div>\n' +
+'<script>\n' +
+'(() => {\n' +
+'  if (new URLSearchParams(window.location.search).get("edit") === "1") return;\n' +
+'  const viewer = document.getElementById("wochenplan-viewer");\n' +
+'  if (!viewer) return;\n' +
+'  viewer.hidden = false;\n' +
+'  const viewerStyles = document.getElementById("wochenplan-viewer-styles");\n' +
+'  if (viewerStyles) {\n' +
+'    document.head.appendChild(viewerStyles);\n' +
+'    viewerStyles.media = "all";\n' +
+'  }\n' +
+'  ' + wochenplanJs + '\n' +
+'})();\n' +
+'</script>'
 
         return html
-          .replace('</head>', `${styles}\\n</head>`)
+          .replace('</head>', styles + '\n</head>')
           .replace('<!-- Wochenplan_VIEWER -->', viewer)
       },
     },
