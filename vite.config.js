@@ -22,6 +22,20 @@ function wochenplanSinglePagePlugin() {
   return {
     name: 'wochenplan-single-page',
     enforce: 'pre',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = new URL(req.url || '/', 'http://localhost').pathname;
+
+        if ((pathname === '/anleitung' || pathname === '/anleitung/') && (req.method === 'GET' || req.method === 'HEAD')) {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(req.method === 'HEAD' ? undefined : manualHtml);
+          return;
+        }
+
+        next();
+      });
+    },
     generateBundle() {
       const assets = [
         ['sw.js', resolve(process.cwd(), 'sw.js')],
