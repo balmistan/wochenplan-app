@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wochenplan-shell-v3';
+const CACHE_NAME = 'wochenplan-shell-v4';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -29,11 +29,11 @@ self.addEventListener('fetch', event => {
       try {
         const response = await fetch(request, { cache: 'no-store' });
         if (response.ok) {
-          await cache.put('./', response.clone());
+          await cache.put(request, response.clone());
         }
         return response;
       } catch {
-        const cached = await cache.match('./');
+        const cached = await cache.match(request) || await cache.match(new URL('./', self.location.href).href);
         if (cached) return cached;
         return new Response('Wochenplan ist offline noch nicht verfügbar. Bitte die App einmal mit Internetverbindung öffnen.', {
           status: 503,
