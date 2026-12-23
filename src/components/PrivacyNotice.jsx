@@ -9,7 +9,7 @@ export default function PrivacyNotice() {
         <p><strong>Wichtig:</strong> Die lokal gespeicherten Daten werden von Wochenplan nicht zusätzlich verschlüsselt. Personen mit Zugriff auf das Gerät oder Browser-Profil können unter Umständen darauf zugreifen. Browser- oder Website-Daten löschen kann gespeicherte Pläne und Versionen entfernen.</p>
         <p>Beim Aufruf der Website können unabhängig davon technische Verbindungsdaten durch den Webserver bzw. Hosting-Anbieter verarbeitet werden. Einzelheiten dazu müssen in der Datenschutzerklärung des Website-Betreibers stehen.</p>
         <p>Bei betrieblichen oder personenbezogenen Daten bitte vor der Nutzung die IT- und Datenschutzvorgaben des Unternehmens beachten. Wichtige Pläne regelmäßig über <strong>„JSON herunterladen“</strong> exportieren und an einem freigegebenen Ort sichern.</p>
-        <p><a href="./docs/datenschutz.md" target="_blank" rel="noreferrer">Ausführliche Hinweise zu Datenschutz und Datensicherheit</a></p>
+        <p><a href="./datenschutz.html">Ausführliche Hinweise zu Datenschutz und Datensicherheit</a></p>
       </div>
     </section>
   );
