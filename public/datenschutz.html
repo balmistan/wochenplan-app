@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315d9b">
+  <meta name="description" content="Technische Hinweise zu Datenschutz und Datensicherheit bei Wochenplan.">
+  <title>Datenschutz und Datensicherheit – Wochenplan</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#26364a;background:#f7f8fc;line-height:1.65}
+    *{box-sizing:border-box}body{margin:0}.wrap{width:min(900px,calc(100% - 32px));margin:auto}
+    header{background:#e8eef8;border-bottom:1px solid #d5deeb}.top{padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{font-weight:800;color:#1d3557;font-size:19px;text-decoration:none}.back{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:1px solid #b9c8dc;border-radius:10px;background:white;color:#294d7b;text-decoration:none;font-weight:650}
+    main{padding:34px 0 52px}h1{font-size:clamp(28px,5vw,40px);line-height:1.2;color:#172f50;margin:0 0 12px}h2{font-size:21px;color:#1d3557;margin:26px 0 8px}p{margin:9px 0}li{padding:3px 0}
+    .lead,.note{background:white;border:1px solid #e0e6ef;border-radius:14px;padding:16px 18px}.note{background:#eaf0f8;color:#385273;margin-top:18px}
+    footer{text-align:center;color:#718096;font-size:13px;padding:20px 0 32px}
+    @media(max-width:600px){.top{align-items:flex-start;flex-direction:column}}
+    @media print{header .back{display:none}body{background:white}}
+  </style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="./">Wochenplan</a><a class="back" href="./?edit=1">← Zurück zum Editor</a></div></header>
+<main class="wrap">
+<h1>Datenschutz und Datensicherheit</h1>
+<p class="lead">Technische Hinweise zur lokalen Verarbeitung von Wochenplan-Daten. Diese Informationen beschreiben die Anwendung in der veröffentlichten Version und richten sich auch an Unternehmen, die betriebliche Wochen- und Einsatzplandaten bearbeiten.</p>
+<h2>1. Geltungsbereich</h2>
+<p>Diese Hinweise beschreiben die Datenverarbeitung durch Wochenplan (Viewer und Editor). Sie sind eine technische Beschreibung der Anwendung und ersetzen keine vollständige Datenschutzerklärung des Website-Betreibers nach DSGVO. Angaben zum Verantwortlichen, Hosting-Anbieter, zu Server-Logfiles, Speicherdauern und Kontaktmöglichkeiten müssen vom Betreiber anhand der tatsächlichen Hosting-Konfiguration ergänzt und geprüft werden.</p>
+<h2>2. Grundprinzip: lokale Verarbeitung</h2>
+<p>Wochenplan verarbeitet geöffnete JSON-Daten im Browser des verwendeten Geräts. Die Anwendung enthält keine Funktion, die ausgewählte oder bearbeitete Wochenplan-JSON-Dateien an einen Anwendungsserver hochlädt. Für die Nutzung sind kein Benutzerkonto und keine Anmeldung erforderlich. Die Anwendung bietet keine Cloud-Synchronisierung zwischen Geräten.</p>
+<p>Beim Aufruf der Website werden jedoch Programmdateien vom Webserver abgerufen. Der Webserver und der Hosting-Anbieter können dabei technische Verbindungsdaten verarbeiten (siehe Abschnitt 7).</p>
+<h2>3. Welche Daten werden lokal verarbeitet und gespeichert?</h2>
+<ul>
+<li><strong>Wochenplan-Inhalte:</strong> Aufgaben, Arbeitsbereiche, Zeitfenster, Schichten, Zielbild-Codes und Zielbild-Beschreibungen aus der geöffneten JSON-Datei.</li>
+<li><strong>Lokale Versionen im Editor:</strong> Speicherung in der IndexedDB des Browsers.</li>
+<li><strong>Viewer-Daten:</strong> der geöffnete Wochenplan und der ausgewählte Wochentag im localStorage.</li>
+<li><strong>Übergabe zwischen Viewer und Editor:</strong> lokal über den Web Storage desselben Browser-Profils.</li>
+</ul>
+<p>Diese Speicherung ist an den jeweiligen Browser und dessen Website-Speicher auf dem Gerät gebunden. Die Anwendung überträgt sie nicht auf andere Geräte.</p>
+<h2>4. Keine zusätzliche Verschlüsselung durch die Anwendung</h2>
+<p>Wochenplan verschlüsselt gespeicherte Wochenplan-Daten nicht zusätzlich. IndexedDB und localStorage sind lokale Browser-Speicher, aber kein Tresor und keine Zugriffskontrolle für vertrauliche Unternehmensdaten. Personen mit entsprechendem Zugriff auf das Gerät oder Browser-Profil können unter Umständen auf lokal gespeicherte Daten zugreifen.</p>
+<p>Unternehmen sollten deshalb nur geschützte und entsprechend verwaltete Geräte verwenden, die internen Vorgaben zu Gerätesperre und Geräteverschlüsselung einhalten und den Zugriff auf Benutzerkonten beschränken.</p>
+<h2>5. Export, Sicherung und Löschung</h2>
+<p>Über die Exportfunktion können Wochenplandaten als JSON-Datei auf das Gerät heruntergeladen werden. Diese Datei liegt anschließend außerhalb des lokalen Browser-Speichers und unterliegt den Speicher- und Sicherungsregeln des Geräts beziehungsweise des Unternehmens.</p>
+<p>Das Löschen von Website- oder Browserdaten kann lokal gespeicherte Wochenpläne und Versionen entfernen. Auch Änderungen am Browser oder das Entfernen der PWA können den Zugriff auf lokale Daten beeinflussen. Eine Wiederherstellung durch den Betreiber ist nicht möglich, wenn keine separate Sicherung vorhanden ist.</p>
+<p>Wichtige Daten regelmäßig über <strong>„JSON herunterladen“</strong> exportieren und ausschließlich an einem vom Unternehmen freigegebenen Speicherort sichern. JSON-Dateien können vertrauliche betriebliche Informationen enthalten.</p>
+<h2>6. Offline-Nutzung und App-Dateien</h2>
+<p>Wochenplan verwendet einen Service Worker, um benötigte Anwendungsressourcen für die Offline-Nutzung zwischenzuspeichern. Der Service Worker verarbeitet nur GET-Anfragen derselben Herkunft (Origin). Lokal geöffnete JSON-Dateien werden dadurch nicht als Anwendungsdaten an den Webserver übertragen.</p>
+<p>Nach dem ersten erfolgreichen Laden kann die Anwendung grundlegende Funktionen auch ohne Internetverbindung bereitstellen. Die tatsächliche Verfügbarkeit hängt unter anderem vom Browser, dessen Speicherverwaltung und den Geräteeinstellungen ab.</p>
+<h2>7. Technische Daten beim Website-Aufruf</h2>
+<p>Beim Aufruf der Website stellt der Browser eine Verbindung zum Webserver her. Dabei können – abhängig von der Konfiguration des Hosting-Anbieters – technische Daten wie IP-Adresse, Zeitpunkt der Anfrage, angeforderte Ressource, übertragene Datenmenge, Referrer und Informationen zum verwendeten Browser verarbeitet oder in Server-Logfiles gespeichert werden.</p>
+<p>Ob, in welchem Umfang und wie lange solche Daten gespeichert werden, lässt sich nicht allein aus dem Anwendungscode ableiten. Dafür sind die tatsächlichen Einstellungen und Vertragsbedingungen des Hosting-Anbieters maßgeblich. Diese Angaben gehören in die vollständige Datenschutzerklärung des Website-Betreibers.</p>
+<h2>8. Einsatz mit betrieblichen oder personenbezogenen Daten</h2>
+<p>Ob Wochenplan in einem Unternehmen eingesetzt werden darf, entscheidet das jeweilige Unternehmen. Vor dem produktiven Einsatz sollte die zuständige IT- oder Datenschutzstelle prüfen, ob lokale Browser-Speicherung, die geplanten Dateninhalte, Geräteschutz, Backups und der Export von JSON-Dateien mit den internen Richtlinien und den geltenden Datenschutzvorgaben vereinbar sind.</p>
+<p>Für besonders schutzbedürftige oder personenbezogene Daten ist vorab eine Freigabe des Unternehmens erforderlich. Es sollten nur Daten eingetragen werden, deren Verarbeitung ausdrücklich zulässig ist.</p>
+<h2>9. Änderungen und Kontakt</h2>
+<p>Diese technischen Hinweise müssen aktualisiert werden, wenn sich die Datenverarbeitung der Anwendung oder die Hosting-Konfiguration ändert. Für Fragen zur Verarbeitung durch den Website-Betreiber sind dessen vollständige Datenschutzerklärung und die dort genannten Kontaktangaben maßgeblich.</p>
+<div class="note"><strong>Hinweis:</strong> Diese Seite ist eine technische Anwendungserklärung, keine abschließende rechtliche Prüfung oder vollständige DSGVO-Datenschutzerklärung. Vor einer öffentlichen oder betrieblichen Verwendung müssen insbesondere Betreiber- und Hosting-Angaben ergänzt werden.</div>
+</main>
+<footer class="wrap">Wochenplan · Datenschutz und Datensicherheit</footer>
+</body>
+</html>
