@@ -7,6 +7,7 @@ function wochenplanSinglePagePlugin() {
   const wochenplanHtml = readFileSync(resolve(process.cwd(), 'public/Wochenplan.html'), 'utf8')
   const wochenplanCss = readFileSync(resolve(process.cwd(), 'public/css/wochenplan.css'), 'utf8')
   const wochenplanJs = readFileSync(resolve(process.cwd(), 'public/js/wochenplan.js'), 'utf8')
+  const manualHtml = readFileSync(resolve(process.cwd(), 'public/anleitung/index.html'), 'utf8')
   const bodyMatch = wochenplanHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
 
   if (!bodyMatch) {
@@ -21,6 +22,20 @@ function wochenplanSinglePagePlugin() {
   return {
     name: 'wochenplan-single-page',
     enforce: 'pre',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = new URL(req.url || '/', 'http://localhost').pathname;
+
+        if ((pathname === '/anleitung' || pathname === '/anleitung/') && (req.method === 'GET' || req.method === 'HEAD')) {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(req.method === 'HEAD' ? undefined : manualHtml);
+          return;
+        }
+
+        next();
+      });
+    },
     generateBundle() {
       const assets = [
         ['sw.js', resolve(process.cwd(), 'sw.js')],
@@ -30,6 +45,12 @@ function wochenplanSinglePagePlugin() {
         ['pwa-icon-512.png', resolve(process.cwd(), 'public/pwa-icon-512.png')],
         ['favicon.svg', resolve(process.cwd(), 'public/favicon.svg')],
       ]
+
+      this.emitFile({
+        type: 'asset',
+        fileName: 'anleitung/index.html',
+        source: manualHtml,
+      })
 
       for (const [fileName, filePath] of assets) {
         this.emitFile({

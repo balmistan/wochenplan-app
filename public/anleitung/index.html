@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#315d9b">
+<meta name="description" content="Bedienungsanleitung für den Wochenplan-Editor.">
+<title>Bedienungsanleitung – Wochenplan</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#26364a;background:#f7f8fc}*{box-sizing:border-box}body{margin:0;line-height:1.65}
+header{background:#e8eef8;border-bottom:1px solid #d5deeb}.wrap{width:min(900px,calc(100% - 32px));margin:auto}
+.top{padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:800;color:#1d3557;font-size:19px;text-decoration:none}
+.back{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:1px solid #b9c8dc;border-radius:10px;background:white;color:#294d7b;text-decoration:none;font-weight:650}
+main{padding:34px 0 52px}h1{font-size:clamp(28px,5vw,40px);line-height:1.2;color:#172f50;margin:0 0 10px}.lead{color:#596779;margin:0 0 26px}
+nav,.chapter{background:white;border:1px solid #e0e6ef;border-radius:16px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 8px #19283c0a}
+h2{font-size:20px;color:#1d3557;margin:0 0 12px}h3{font-size:16px;color:#294d7b;margin:18px 0 6px}
+p{margin:8px 0}ul,ol{padding-left:22px}li{padding:3px 0}.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}.toc a{color:#315d9b;text-decoration:none}.toc a:hover{text-decoration:underline}
+.tip{background:#eaf0f8;border-radius:10px;padding:12px 14px;color:#385273;margin-top:14px}footer{text-align:center;color:#718096;font-size:13px;padding:20px 0 32px}
+@media(max-width:600px){.top{align-items:flex-start;flex-direction:column}.toc{grid-template-columns:1fr}nav,.chapter{padding:16px}}
+@media print{body{background:white}.back{display:none}nav,.chapter{box-shadow:none;break-inside:avoid}}
+</style></head>
+<body>
+<header><div class="wrap top"><a class="brand" href="/">Wochenplan</a><a class="back" href="/?edit=1">← Zurück zum Editor</a></div></header>
+<main class="wrap">
+<h1>Bedienungsanleitung</h1>
+<p class="lead">Diese Anleitung erklärt die wichtigsten Funktionen des Wochenplan-Editors. Wähle ein Kapitel im Inhaltsverzeichnis, um direkt dorthin zu springen.</p>
+<nav aria-label="Inhaltsverzeichnis"><h2>Inhaltsverzeichnis</h2><div class="toc">
+<a href="#start">1. Einführung und erster Start</a><a href="#dateien">2. Dateien öffnen und Beispiele laden</a>
+<a href="#allgemein">3. Version und Arbeitsort</a><a href="#auswahl">4. Wochentage und Tabellen</a>
+<a href="#info">5. Tabelleninformationen</a><a href="#aufgaben">6. Aufgaben bearbeiten</a>
+<a href="#zielbild">7. Zielbild bearbeiten</a><a href="#speichern">8. Speichern und herunterladen</a>
+<a href="#json">9. JSON-Editor und Visualisierung</a><a href="#druck">10. Visualisierung und Druck</a><a href="#datenschutz">11. Datenspeicherung und Datensicherung</a><a href="#fehler">12. Fehlerbehebung</a><a href="#struktur">13. Technischer Anhang: JSON-Struktur</a></div></nav>
+<section class="chapter" id="start"><h2>1. Einführung und erster Start</h2>
+<p>Mit dem Wochenplan-Editor können Wochenplandaten geöffnet, angepasst und als JSON-Datei gespeichert werden. Die Bearbeitung erfolgt in einzelnen Schritten:</p>
+<ol><li>Eine JSON-Datei öffnen oder <strong>Beispiel laden</strong> wählen.</li><li>Wochentag und Tabelle auswählen.</li><li>Die gewünschte Aufgabenzeile anklicken.</li><li>Die Angaben bearbeiten und anschließend speichern oder herunterladen.</li></ol></section>
+<section class="chapter" id="dateien"><h2>2. Dateien öffnen und Beispiele laden</h2>
+<p>Über <strong>JSON-Datei auswählen</strong> kann eine vorhandene Wochenplan-Datei vom Gerät geöffnet werden. Der Editor prüft die Datenstruktur vor der Übernahme.</p>
+<p>Mit <strong>Beispiel laden</strong> werden die mitgelieferten Beispieldaten geöffnet. Das eignet sich zum Ausprobieren. Beachte: Das Beispiel ersetzt die aktuell angezeigten Daten. Sichere wichtige Änderungen daher vorher.</p>
+<p>Unter <strong>Gespeicherte Versionen</strong> können lokal gespeicherte Arbeitsstände erneut geöffnet oder gelöscht werden.</p></section>
+<section class="chapter" id="allgemein"><h2>3. Version und Arbeitsort</h2>
+<p>Im Bereich <strong>Allgemeine Daten</strong> lassen sich <strong>Version</strong> und <strong>Arbeitsort</strong> ändern. Die Eingaben werden direkt in die aktuell bearbeiteten Daten übernommen.</p>
+<p>Die Änderungen sind damit noch nicht dauerhaft gespeichert. Verwende anschließend <strong>Lokal speichern</strong> oder <strong>JSON herunterladen</strong>.</p></section>
+<section class="chapter" id="auswahl"><h2>4. Wochentage und Tabellen auswählen</h2>
+<p>Wähle zuerst einen Wochentag und danach die gewünschte Tabelle. Die Auswahl wird unmittelbar übernommen; eine zusätzliche Bestätigung ist nicht erforderlich.</p>
+<p>Mit <strong>Tabelle hinzufügen</strong> wird eine neue Tabelle für den ausgewählten Tag angelegt. Mit <strong>Tabelle löschen</strong> kann die aktuelle Tabelle entfernt werden. Die letzte Tabelle eines Tages kann nicht gelöscht werden.</p></section>
+<section class="chapter" id="info"><h2>5. Tabelleninformationen</h2>
+<p>Die Tabelleninformationen bestehen aus einem internen Kommentar und einer Beschreibung. Der Kommentar vor dem Doppelpunkt dient der internen Kennzeichnung. Die Beschreibung nach dem Doppelpunkt wird für die Anzeige und die Tabellenauswahl verwendet.</p>
+<p>Formuliere die Beschreibung so, dass die Tabelle in der Auswahl eindeutig erkennbar ist.</p></section>
+<section class="chapter" id="aufgaben"><h2>6. Aufgaben bearbeiten und Zeilen verwalten</h2>
+<p>Klicke auf eine Aufgabenzeile. Die ausgewählte Zeile wird hervorgehoben und ihre Felder erscheinen im Bereich <strong>Aufgabe bearbeiten</strong>.</p>
+<p>Je nach Datensatz können Ort/Bereich, Aufgabe/Beschreibung, Uhrzeit, Farbe, Schicht und Aufgabencode bearbeitet werden.</p>
+<p>Über die entsprechenden Schaltflächen lässt sich eine neue Zeile oberhalb oder unterhalb der ausgewählten Aufgabe einfügen. Die neue Aufgabe kann danach direkt ausgefüllt werden.</p>
+<p>Eine Aufgabe kann entfernt werden. Die letzte verbleibende Aufgabe einer Tabelle ist geschützt und kann nicht gelöscht werden.</p>
+<h3>Bereich über mehrere Zeilen anzeigen</h3>
+<p>Ein Bereich kann in der Visualisierung über mehrere aufeinanderfolgende Aufgabenzeilen zusammengefasst werden. Dazu wird im Feld <strong>Ort / Bereich</strong> direkt hinter den Bereichsnamen ein Sternchen und die Anzahl der Zeilen geschrieben.</p>
+<p>Beispiel: <code>Bst 7/8*2</code> zeigt „Bst 7/8“ als eine gemeinsame Zelle über zwei Zeilen an. Bei <code>Bst 7/8*4</code> erstreckt sich die Zelle entsprechend über vier Zeilen.</p>
+<div class="tip"><strong>Wichtig:</strong> Die Zahl gibt an, über wie viele Zeilen sich die Zelle in der Spalte „Ort / Bereich“ erstreckt. Das ist eine vertikale Zusammenfassung (<code>rowspan</code>), kein horizontales Zusammenführen von Spalten (<code>colspan</code>). Die folgenden Aufgabenzeilen gehören zu diesem Bereich.</div></section>
+<section class="chapter" id="zielbild"><h2>7. Zielbild bearbeiten</h2>
+<p>Im Bereich <strong>Zielbild</strong> können Zielbild-Einträge und ihre Beschreibungen verwaltet werden. Wähle in der Übersicht einen Eintrag aus, um das Bearbeitungsformular zu öffnen.</p>
+<p>Die Beschreibungsfelder gehören zum jeweiligen Zielbild-Code. Beim Entfernen wird der gesamte Eintrag einschließlich aller zugehörigen Beschreibungen gelöscht.</p></section>
+<section class="chapter" id="speichern"><h2>8. Speichern und herunterladen</h2>
+<h3>Lokal speichern</h3><p><strong>Lokal speichern</strong> legt einen neuen Versionsstand im Speicher dieses Browsers auf diesem Gerät an. Dieser Stand ist nicht automatisch auf anderen Geräten verfügbar.</p>
+<h3>JSON herunterladen</h3><p><strong>JSON herunterladen</strong> exportiert die aktuell geöffneten Daten als Datei. Der Download enthält auch noch nicht lokal gespeicherte Änderungen.</p>
+<p>Der Statusbereich informiert darüber, ob Änderungen übernommen wurden und noch gespeichert werden müssen.</p>
+<div class="tip"><strong>Empfehlung:</strong> Lade nach wichtigen Änderungen eine JSON-Sicherung herunter. So bleibt eine unabhängige Kopie deiner Wochenplandaten erhalten.</div></section>
+<section class="chapter" id="json"><h2>9. JSON-Editor und Visualisierung</h2>
+<p>Der JSON-Editor ist für fortgeschrittene Benutzer gedacht, die die Datenstruktur direkt bearbeiten möchten. Nach einer Änderung muss <strong>JSON prüfen und übernehmen</strong> gewählt werden. Ungültige JSON-Daten werden nicht übernommen.</p>
+<p>Mit <strong>Visualisieren</strong> wird der aktuelle Datenstand an die Wochenplan-Ansicht übergeben. So lässt sich das Ergebnis der Bearbeitung kontrollieren.</p>
+<div class="tip">Wenn du unsicher bist, bearbeite Aufgaben über die normalen Eingabefelder statt direkt im JSON-Editor.</div></section>
+
+<section class="chapter" id="druck"><h2>10. Visualisierung und Druck</h2>
+<p>Mit <strong>Visualisieren</strong> wird der aktuelle Plan an die Wochenplan-Ansicht übergeben. So lässt sich das Ergebnis in der Darstellung des Viewers kontrollieren.</p>
+<p>Vor dem Drucken empfiehlt sich eine Kontrolle der ausgewählten Tage, Tabellen, Zeitfenster, Farben und Zielbild-Codes. Vor dem produktiven Einsatz eine Testseite drucken und das A4-Ergebnis prüfen. Drucklayout und Druckdialog hängen auch vom verwendeten Browser ab.</p></section>
+<section class="chapter" id="datenschutz"><h2>11. Datenspeicherung und Datensicherung</h2>
+<p>Die ausgewählte JSON-Datei wird im Browser verarbeitet. Lokal gespeicherte Versionen liegen im Browserspeicher (IndexedDB) und sind an den jeweiligen Browser und das jeweilige Gerät gebunden. Sie werden nicht automatisch auf andere Geräte übertragen.</p>
+<ul><li>Browser- oder Website-Daten löschen kann auch lokal gespeicherte Versionen entfernen.</li><li>Bei einem Geräte- oder Browserwechsel sind lokale Versionen nicht automatisch verfügbar.</li><li>Vor dem Löschen von Browserdaten wichtige Pläne über <strong>JSON herunterladen</strong> exportieren.</li><li>Externe Sicherungen getrennt vom Gerät aufbewahren.</li></ul></section>
+<section class="chapter" id="fehler"><h2>12. Fehlerbehebung</h2>
+<h3>Eine JSON-Datei lässt sich nicht öffnen</h3><p>Prüfen, ob die Datei gültiges JSON enthält und die erwarteten Tages- und Tabellenstrukturen besitzt.</p>
+<h3>Ein Wochentag oder eine Tabelle fehlt</h3><p>Prüfen, ob der passende Tages-Schlüssel vorhanden ist und dessen Wert eine nicht leere Tabellenliste enthält. Für eine eindeutige Auswahl eine Beschreibung in der INFO-Zeile ergänzen.</p>
+<h3>Eine Aufgabe lässt sich nicht löschen</h3><p>Die letzte verbleibende Aufgabe einer Tabelle ist geschützt. Zuerst eine weitere Aufgabe anlegen.</p>
+<h3>Ein Zielbild-Code kann nicht übernommen werden</h3><p>Prüfen, ob der Code bereits vorhanden ist. Doppelte Zielbild-Codes sind nicht zulässig.</p>
+<h3>Eine lokale Version fehlt</h3><p>Prüfen, ob derselbe Browser und dasselbe Gerät verwendet werden und ob Website- oder Browserdaten gelöscht wurden.</p>
+<p>Wenn ein Fehler weiterhin auftritt, die betroffene JSON-Datei zunächst als Kopie sichern. Für eine gezielte Fehlersuche sind die genaue Fehlermeldung und ein anonymisierter Beispieldatensatz hilfreich.</p></section>
+<section class="chapter" id="struktur"><h2>13. Technischer Anhang: JSON-Struktur</h2>
+<p>Die Wurzel der Datei ist ein JSON-Objekt. Allgemeine Felder können unter anderem <code>version</code>, <code>arbeit-ort</code> und <code>zielbild</code> enthalten.</p>
+<h3>Tages-Schlüssel</h3><p>Die vorhandenen Wochentage werden über <code>montagtabelle</code>, <code>dienstagtabelle</code>, <code>mittwochtabelle</code>, <code>donnerstagtabelle</code>, <code>freitagtabelle</code>, <code>samstagtabelle</code> und <code>sonntagtabelle</code> gespeichert. Nicht jeder Tag muss vorhanden sein; mindestens ein gültiger Tag mit einer nicht leeren Tabellenliste ist erforderlich.</p>
+<h3>Aufbau einer Aufgabenzeile</h3><p>Eine Aktivitätszeile besitzt mindestens fünf Felder:</p>
+<ul><li><code>row[0]</code>: Ort/Bereich, optional mit einem Zeilen-Marker wie <code>*2</code> oder <code>*4</code>. Der Marker gibt an, über wie viele aufeinanderfolgende Tabellenzeilen die Zelle in der Spalte „Ort / Bereich“ reichen soll (vertikales Zusammenführen / <code>rowspan</code>).</li><li><code>row[1]</code>: Aufgabenbeschreibung.</li><li><code>row[2]</code>: Array aus Zeitangabe und Farbwert, zum Beispiel <code>["06:00-07:00", "blue"]</code>.</li><li><code>row[3]</code>: Schicht beziehungsweise zusätzliche Kennzeichnung.</li><li><code>row[4]</code>: Aufgabencode.</li></ul>
+<h3>Zielbild-Daten</h3><p>Das optionale Objekt <code>zielbild</code> ordnet einem Code die vier Beschreibungsfelder <code>be1</code>, <code>be2</code>, <code>be3</code> und <code>be4</code> zu. Die Feldnamen werden im JSON kleingeschrieben gespeichert.</p>
+<div class="tip">Die technische Struktur sollte nur direkt im JSON-Editor geändert werden, wenn die Bedeutung der Felder bekannt ist. Im Zweifel zuerst eine Sicherung herunterladen.</div></section><div class="bottom-back" style="display:flex;justify-content:center;margin:28px 0 0"><a class="back" href="/?edit=1">← Zurück zum Editor</a></div></main><footer class="wrap">Wochenplan · Bedienungsanleitung</footer></body></html>
