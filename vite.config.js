@@ -7,6 +7,7 @@ function wochenplanSinglePagePlugin() {
   const wochenplanHtml = readFileSync(resolve(process.cwd(), 'public/Wochenplan.html'), 'utf8')
   const wochenplanCss = readFileSync(resolve(process.cwd(), 'public/css/wochenplan.css'), 'utf8')
   const wochenplanJs = readFileSync(resolve(process.cwd(), 'public/js/wochenplan.js'), 'utf8')
+  const manualHtml = readFileSync(resolve(process.cwd(), 'public/anleitung/index.html'), 'utf8')
   const bodyMatch = wochenplanHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
 
   if (!bodyMatch) {
@@ -30,6 +31,12 @@ function wochenplanSinglePagePlugin() {
         ['pwa-icon-512.png', resolve(process.cwd(), 'public/pwa-icon-512.png')],
         ['favicon.svg', resolve(process.cwd(), 'public/favicon.svg')],
       ]
+
+      this.emitFile({
+        type: 'asset',
+        fileName: 'anleitung/index.html',
+        source: manualHtml,
+      })
 
       for (const [fileName, filePath] of assets) {
         this.emitFile({
