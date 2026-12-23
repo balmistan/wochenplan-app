@@ -26,6 +26,10 @@ Im Editor kannst du eine eigene JSON-Datei auswählen oder die Beispieldaten lad
 
 Der Viewer kann die Daten an den Editor übergeben. Die Übergabe erfolgt lokal im selben Browser über den Web Storage.
 
+## Benutzerhandbuch
+
+Die ausführliche deutsche [Bedienungsanleitung](./docs/bedienungsanleitung.md) erklärt die Arbeitsbereiche des Editors, das Bearbeiten von Aufgaben und Zielbildern, das Speichern sowie die JSON-Datenstruktur.
+
 ## JSON-Datenformat
 
 Die Daten werden als JSON-Objekt gespeichert. Die Wochentage verwenden diese Schlüssel:
