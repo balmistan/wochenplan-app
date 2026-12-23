@@ -1601,3 +1601,121 @@ body {
   overflow: hidden;
   overflow-wrap: anywhere;
 }
+
+
+/* German quick-start guidance and expandable editor manual. */
+.editor-help {
+  margin-bottom: 18px;
+  border-color: #cbd6e5;
+  background: #f7f9fc;
+}
+
+.editor-help-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.editor-help-heading h2 {
+  margin: 0;
+  color: #1d3557;
+  font-size: 19px;
+}
+
+.editor-help-intro {
+  margin: 7px 0 0;
+  color: #5d6b7d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.editor-help-toggle {
+  flex-shrink: 0;
+}
+
+.editor-help-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin: 18px 0 0;
+  padding-left: 22px;
+  color: #34445a;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.editor-help-steps li {
+  padding-left: 3px;
+}
+
+.editor-help-steps strong {
+  color: #1d3557;
+}
+
+.editor-help-guide {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #dce4ef;
+}
+
+.editor-help-guide-title h3 {
+  margin: 0;
+  color: #1d3557;
+  font-size: 17px;
+}
+
+.editor-help-guide-title p {
+  margin: 5px 0 13px;
+  color: #68778a;
+  font-size: 12px;
+}
+
+.editor-help-topic {
+  border-top: 1px solid #e0e6ef;
+}
+
+.editor-help-topic:last-of-type {
+  border-bottom: 1px solid #e0e6ef;
+}
+
+.editor-help-topic summary {
+  padding: 12px 3px;
+  color: #294d7b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.editor-help-topic p {
+  margin: 0;
+  padding: 0 4px 13px;
+  color: #4b596b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.editor-help-note {
+  margin: 14px 0 0;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: #eaf0f8;
+  color: #385273;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .editor-help-heading {
+    flex-direction: column;
+  }
+
+  .editor-help-toggle {
+    width: 100%;
+  }
+
+  .editor-help-steps {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
