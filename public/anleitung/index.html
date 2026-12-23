@@ -27,7 +27,7 @@ p{margin:8px 0}ul,ol{padding-left:22px}li{padding:3px 0}.toc{display:grid;grid-t
 <a href="#allgemein">3. Version und Arbeitsort</a><a href="#auswahl">4. Wochentage und Tabellen</a>
 <a href="#info">5. Tabelleninformationen</a><a href="#aufgaben">6. Aufgaben bearbeiten</a>
 <a href="#zielbild">7. Zielbild bearbeiten</a><a href="#speichern">8. Speichern und herunterladen</a>
-<a href="#json">9. JSON-Editor und Visualisierung</a></div></nav>
+<a href="#json">9. JSON-Editor und Visualisierung</a><a href="#druck">10. Visualisierung und Druck</a><a href="#datenschutz">11. Datenspeicherung und Datensicherung</a><a href="#fehler">12. Fehlerbehebung</a><a href="#struktur">13. Technischer Anhang: JSON-Struktur</a></div></nav>
 <section class="chapter" id="start"><h2>1. Einführung und erster Start</h2>
 <p>Mit dem Wochenplan-Editor können Wochenplandaten geöffnet, angepasst und als JSON-Datei gespeichert werden. Die Bearbeitung erfolgt in einzelnen Schritten:</p>
 <ol><li>Eine JSON-Datei öffnen oder <strong>Beispiel laden</strong> wählen.</li><li>Wochentag und Tabelle auswählen.</li><li>Die gewünschte Aufgabenzeile anklicken.</li><li>Die Angaben bearbeiten und anschließend speichern oder herunterladen.</li></ol></section>
@@ -61,4 +61,24 @@ p{margin:8px 0}ul,ol{padding-left:22px}li{padding:3px 0}.toc{display:grid;grid-t
 <p>Der JSON-Editor ist für fortgeschrittene Benutzer gedacht, die die Datenstruktur direkt bearbeiten möchten. Nach einer Änderung muss <strong>JSON prüfen und übernehmen</strong> gewählt werden. Ungültige JSON-Daten werden nicht übernommen.</p>
 <p>Mit <strong>Visualisieren</strong> wird der aktuelle Datenstand an die Wochenplan-Ansicht übergeben. So lässt sich das Ergebnis der Bearbeitung kontrollieren.</p>
 <div class="tip">Wenn du unsicher bist, bearbeite Aufgaben über die normalen Eingabefelder statt direkt im JSON-Editor.</div></section>
-</main><footer class="wrap">Wochenplan · Bedienungsanleitung</footer></body></html>
+
+<section class="chapter" id="druck"><h2>10. Visualisierung und Druck</h2>
+<p>Mit <strong>Visualisieren</strong> wird der aktuelle Plan an die Wochenplan-Ansicht übergeben. So lässt sich das Ergebnis in der Darstellung des Viewers kontrollieren.</p>
+<p>Vor dem Drucken empfiehlt sich eine Kontrolle der ausgewählten Tage, Tabellen, Zeitfenster, Farben und Zielbild-Codes. Vor dem produktiven Einsatz eine Testseite drucken und das A4-Ergebnis prüfen. Drucklayout und Druckdialog hängen auch vom verwendeten Browser ab.</p></section>
+<section class="chapter" id="datenschutz"><h2>11. Datenspeicherung und Datensicherung</h2>
+<p>Die ausgewählte JSON-Datei wird im Browser verarbeitet. Lokal gespeicherte Versionen liegen im Browserspeicher (IndexedDB) und sind an den jeweiligen Browser und das jeweilige Gerät gebunden. Sie werden nicht automatisch auf andere Geräte übertragen.</p>
+<ul><li>Browser- oder Website-Daten löschen kann auch lokal gespeicherte Versionen entfernen.</li><li>Bei einem Geräte- oder Browserwechsel sind lokale Versionen nicht automatisch verfügbar.</li><li>Vor dem Löschen von Browserdaten wichtige Pläne über <strong>JSON herunterladen</strong> exportieren.</li><li>Externe Sicherungen getrennt vom Gerät aufbewahren.</li></ul></section>
+<section class="chapter" id="fehler"><h2>12. Fehlerbehebung</h2>
+<h3>Eine JSON-Datei lässt sich nicht öffnen</h3><p>Prüfen, ob die Datei gültiges JSON enthält und die erwarteten Tages- und Tabellenstrukturen besitzt.</p>
+<h3>Ein Wochentag oder eine Tabelle fehlt</h3><p>Prüfen, ob der passende Tages-Schlüssel vorhanden ist und dessen Wert eine nicht leere Tabellenliste enthält. Für eine eindeutige Auswahl eine Beschreibung in der INFO-Zeile ergänzen.</p>
+<h3>Eine Aufgabe lässt sich nicht löschen</h3><p>Die letzte verbleibende Aufgabe einer Tabelle ist geschützt. Zuerst eine weitere Aufgabe anlegen.</p>
+<h3>Ein Zielbild-Code kann nicht übernommen werden</h3><p>Prüfen, ob der Code bereits vorhanden ist. Doppelte Zielbild-Codes sind nicht zulässig.</p>
+<h3>Eine lokale Version fehlt</h3><p>Prüfen, ob derselbe Browser und dasselbe Gerät verwendet werden und ob Website- oder Browserdaten gelöscht wurden.</p>
+<p>Wenn ein Fehler weiterhin auftritt, die betroffene JSON-Datei zunächst als Kopie sichern. Für eine gezielte Fehlersuche sind die genaue Fehlermeldung und ein anonymisierter Beispieldatensatz hilfreich.</p></section>
+<section class="chapter" id="struktur"><h2>13. Technischer Anhang: JSON-Struktur</h2>
+<p>Die Wurzel der Datei ist ein JSON-Objekt. Allgemeine Felder können unter anderem <code>version</code>, <code>arbeit-ort</code> und <code>zielbild</code> enthalten.</p>
+<h3>Tages-Schlüssel</h3><p>Die vorhandenen Wochentage werden über <code>montagtabelle</code>, <code>dienstagtabelle</code>, <code>mittwochtabelle</code>, <code>donnerstagtabelle</code>, <code>freitagtabelle</code>, <code>samstagtabelle</code> und <code>sonntagtabelle</code> gespeichert. Nicht jeder Tag muss vorhanden sein; mindestens ein gültiger Tag mit einer nicht leeren Tabellenliste ist erforderlich.</p>
+<h3>Aufbau einer Aufgabenzeile</h3><p>Eine Aktivitätszeile besitzt mindestens fünf Felder:</p>
+<ul><li><code>row[0]</code>: Ort/Bereich, optional mit Zeilenabstand-Marker wie <code>*2</code>.</li><li><code>row[1]</code>: Aufgabenbeschreibung.</li><li><code>row[2]</code>: Array aus Zeitangabe und Farbwert, zum Beispiel <code>["06:00-07:00", "blue"]</code>.</li><li><code>row[3]</code>: Schicht beziehungsweise zusätzliche Kennzeichnung.</li><li><code>row[4]</code>: Aufgabencode.</li></ul>
+<h3>Zielbild-Daten</h3><p>Das optionale Objekt <code>zielbild</code> ordnet einem Code die vier Beschreibungsfelder <code>be1</code>, <code>be2</code>, <code>be3</code> und <code>be4</code> zu. Die Feldnamen werden im JSON kleingeschrieben gespeichert.</p>
+<div class="tip">Die technische Struktur sollte nur direkt im JSON-Editor geändert werden, wenn die Bedeutung der Felder bekannt ist. Im Zweifel zuerst eine Sicherung herunterladen.</div></section></main><footer class="wrap">Wochenplan · Bedienungsanleitung</footer></body></html>
