@@ -41,11 +41,11 @@
   <section>
     <h2>3. Verarbeitung von Wochenplandaten</h2>
     <p>Die Anwendung verarbeitet die von Nutzenden ausgewählten oder eingegebenen JSON-Dateien grundsätzlich direkt im Browser. Die Anwendung überträgt diese JSON-Dateien nicht an einen Anwendungsserver.</p>
-    <p>Wenn eine lokale Speicherung verwendet wird, werden Arbeitsstände im Speicher des jeweiligen Browsers (IndexedDB) auf dem verwendeten Gerät abgelegt. Diese Daten werden nicht automatisch auf andere Geräte übertragen. Nutzende können Website- bzw. Browserdaten löschen; dadurch können lokale Arbeitsstände verloren gehen. Eine Sicherung kann über die Exportfunktion als JSON-Datei erstellt werden.</p>
+    Wenn eine lokale Speicherung verwendet wird, werden Arbeitsstände im Speicher des jeweiligen Browsers (IndexedDB) auf dem verwendeten Gerät abgelegt. Für die Übergabe von Planungsdaten zwischen Editor und Anzeige nutzt die Anwendung außerdem den lokalen Speicher (localStorage). Diese Daten werden nicht automatisch auf andere Geräte übertragen. Nutzende können Website- bzw. Browserdaten löschen; dadurch können lokale Arbeitsstände verloren gehen. Eine Sicherung kann über die Exportfunktion als JSON-Datei erstellt werden.</p>
   </section>
   <section>
     <h2>4. Lokaler Speicher und technisch notwendige Funktionen</h2>
-    <p>Die Anwendung verwendet lokalen Browserspeicher, um ausdrücklich gewünschte Funktionen wie das Speichern von Arbeitsständen und die Übergabe von Planungsdaten zwischen Editor und Anzeige bereitzustellen. Außerdem kann der Browser die für die PWA-Offline-Funktion erforderlichen Anwendungsdateien zwischenspeichern.</p>
+    <p>Die Anwendung verwendet IndexedDB und localStorage, um ausdrücklich gewünschte Funktionen wie das Speichern von Arbeitsständen und die Übergabe von Planungsdaten zwischen Editor und Anzeige bereitzustellen. Ein Service Worker speichert außerdem gleichursprüngliche Anwendungsdateien für die Offline-Funktion im Cache des Browsers. Diese Speicherungen verbleiben auf dem jeweiligen Gerät und können über die Browser- bzw. Website-Dateneinstellungen entfernt werden.</p>
     <p>Nach aktuellem Projektstand werden keine Analyse- oder Werbe-Tracker eingebunden. Die konkrete rechtliche Einordnung der einzelnen Speicherzugriffe, insbesondere nach § 25 TDDDG, ist vor Veröffentlichung zu prüfen.</p>
   </section>
   <section>
