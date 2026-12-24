@@ -49,15 +49,13 @@ function wochenplanSinglePagePlugin() {
   const impressumHtml = renderLegalPage(impressumTemplate, {
     '[Vollständiger Name]': 'LEGAL_NAME',
     '[Straße und Hausnummer]': 'LEGAL_STREET',
-    '[Postleitzahl]': 'LEGAL_POSTAL_CODE',
-    '[Ort]': 'LEGAL_CITY',
+    '[Postleitzahl und Ort]': 'LEGAL_POSTAL_CITY',
     '[Land]': 'LEGAL_COUNTRY',
     '[E-Mail-Adresse]': 'LEGAL_EMAIL',
   }, [
     'LEGAL_NAME',
     'LEGAL_STREET',
-    'LEGAL_POSTAL_CODE',
-    'LEGAL_CITY',
+    'LEGAL_POSTAL_CITY',
     'LEGAL_COUNTRY',
     'LEGAL_EMAIL',
   ], 'Impressum')
@@ -69,8 +67,7 @@ function wochenplanSinglePagePlugin() {
     '[Ort]': 'LEGAL_CITY',
     '[Land]': 'LEGAL_COUNTRY',
     '[E-Mail-Adresse]': 'LEGAL_EMAIL',
-    '[Name des Hosting-Anbieters]': 'HOSTING_PROVIDER_NAME',
-    '[Anschrift des Hosting-Anbieters]': 'HOSTING_PROVIDER_ADDRESS',
+    '[Name und Anschrift des Hosting-Anbieters]': 'HOSTING_PROVIDER_DETAILS',
     '[Link zur Datenschutzerklärung des Hosting-Anbieters]': 'HOSTING_PRIVACY_URL',
     '[Tatsächliche Speicherdauer laut Hosting-Anbieter eintragen]': 'SERVER_LOG_RETENTION',
   }, [
@@ -80,8 +77,7 @@ function wochenplanSinglePagePlugin() {
     'LEGAL_CITY',
     'LEGAL_COUNTRY',
     'LEGAL_EMAIL',
-    'HOSTING_PROVIDER_NAME',
-    'HOSTING_PROVIDER_ADDRESS',
+    'HOSTING_PROVIDER_DETAILS',
     'HOSTING_PRIVACY_URL',
     'SERVER_LOG_RETENTION',
   ], 'Datenschutzerklärung')
