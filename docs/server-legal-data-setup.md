@@ -1,12 +1,12 @@
-# Server-Konfiguration für Impressum und Datenschutzerklärung
+# Serverkonfiguration für Impressum und Datenschutzerklärung
 
-Die persönlichen Angaben werden ausschließlich auf dem Hosting-Server gespeichert. Diese Datei wird nicht in GitHub eingecheckt.
+Persönliche Angaben werden ausschließlich auf dem Hosting-Server gespeichert. Diese Datei wird nicht in GitHub eingecheckt.
 
 ## Serverstruktur
 
 Lege den privaten Ordner neben public_html an:
 
-- ~/private/impressum-data.php — private Angaben
+- ~/private/impressum-data.php — persönliche Angaben
 - ~/public_html/impressum/index.php — aus dem Build ausgelieferte PHP-Seite
 - ~/public_html/datenschutz/index.php — aus dem Build ausgelieferte PHP-Seite
 
@@ -14,7 +14,7 @@ Die PHP-Seiten lesen die private Datei über dirname(__DIR__, 2) . '/private/imp
 
 ## Private Datei auf Theory7
 
-Erstelle ~/private/impressum-data.php direkt per SSH/SFTP. Schema (Beispielwerte lokal ersetzen):
+Erstelle ~/private/impressum-data.php direkt per SSH oder SFTP. Verwende folgendes Schema und ersetze die Beispielwerte lokal auf dem Server:
 
     <?php
     return [
@@ -23,21 +23,21 @@ Erstelle ~/private/impressum-data.php direkt per SSH/SFTP. Schema (Beispielwerte
         'email' => 'kontakt@example.org',
     ];
 
-Proteggi cartella e file con:
+Schütze Ordner und Datei mit diesen Berechtigungen:
 
     mkdir -p ~/private
     chmod 700 ~/private
     chmod 600 ~/private/impressum-data.php
 
-La cartella è fuori da public_html e non viene servita via HTTP. Le pagine PHP applicano escaping HTML ai valori.
+Der Ordner liegt außerhalb von public_html und wird daher nicht direkt über HTTP ausgeliefert. Die PHP-Seiten maskieren die Werte bei der HTML-Ausgabe.
 
-## Prima del deploy
+## Vor dem Deployment
 
-1. Verifica che PHP sia attivo per il dominio (Theory7 supporta PHP nel webhosting).
-2. Crea il file privato e verifica i permessi.
-3. Crea e testa la build.
-4. Carica il contenuto di dist/ sul server.
-5. Verifica /impressum/ e /datenschutz/ nel browser.
-6. I deploy futuri non devono eliminare o sovrascrivere ~/private/impressum-data.php, perché è fuori da public_html.
+1. Prüfe, dass PHP für die Domain aktiviert ist. Theory7 unterstützt PHP im Webhosting.
+2. Lege die private Datei an und prüfe die Dateiberechtigungen.
+3. Erstelle und teste den Build.
+4. Lade den Inhalt von dist/ auf den Server hoch.
+5. Prüfe /impressum/ und /datenschutz/ im Browser.
+6. Künftige Deployments dürfen ~/private/impressum-data.php nicht löschen oder überschreiben, da die Datei außerhalb von public_html liegt.
 
-La Datenschutzerklärung resta una bozza finché non viene verificata e completata in particolare la durata di conservazione dei log del server e la documentazione del provider.
+Die Datenschutzerklärung bleibt ein Entwurf, bis insbesondere die Speicherdauer der Server-Protokolle und die Hosting-Unterlagen geprüft und ergänzt wurden.
