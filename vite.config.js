@@ -63,8 +63,7 @@ function wochenplanSinglePagePlugin() {
   const datenschutzHtml = renderLegalPage(datenschutzTemplate, {
     '[Vollständiger Name]': 'LEGAL_NAME',
     '[Straße und Hausnummer]': 'LEGAL_STREET',
-    '[Postleitzahl]': 'LEGAL_POSTAL_CODE',
-    '[Ort]': 'LEGAL_CITY',
+    '[Postleitzahl und Ort]': 'LEGAL_POSTAL_CITY',
     '[Land]': 'LEGAL_COUNTRY',
     '[E-Mail-Adresse]': 'LEGAL_EMAIL',
     '[Name und Anschrift des Hosting-Anbieters]': 'HOSTING_PROVIDER_DETAILS',
@@ -73,8 +72,7 @@ function wochenplanSinglePagePlugin() {
   }, [
     'LEGAL_NAME',
     'LEGAL_STREET',
-    'LEGAL_POSTAL_CODE',
-    'LEGAL_CITY',
+    'LEGAL_POSTAL_CITY',
     'LEGAL_COUNTRY',
     'LEGAL_EMAIL',
     'HOSTING_PROVIDER_DETAILS',
