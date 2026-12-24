@@ -12,25 +12,26 @@ Vite übernimmt beide Seiten beim Build nach `dist/impressum/index.html` und `di
 - `/impressum/`
 - `/datenschutz/`
 
-## Eigene Installation vorbereiten
+## Persönliche Angaben und GitHub Actions
 
-Vor der Veröffentlichung müssen die Platzhalter in beiden HTML-Dateien ersetzt werden:
+Die öffentliche Repository-Version enthält Platzhalter für die persönlichen Angaben. Für den Build der eigenen Website werden diese Angaben über GitHub Actions Repository Secrets eingesetzt. Die folgenden fünf Secrets sind für einen Produktions-Build auf `main` erforderlich:
 
-- vollständiger Name und ladungsfähige Anschrift der verantwortlichen Person bzw. des Anbieters
-- Kontakt-E-Mail-Adresse
-- Name und Anschrift des tatsächlich verwendeten Hosting-Anbieters
-- Link zu dessen Datenschutzhinweisen
-- tatsächliche Speicherdauer der Server-Protokolle
-- Angaben zur Auftragsverarbeitung, zu Unterauftragnehmern und zu möglichen Drittlandübermittlungen anhand der Provider-Unterlagen
+- `LEGAL_NAME`
+- `LEGAL_STREET`
+- `LEGAL_POSTAL_CITY`
+- `LEGAL_COUNTRY`
+- `LEGAL_EMAIL`
 
-Die Angaben sind installationsabhängig. Theory7 ist nur ein mögliches Hosting-Unternehmen und darf nicht als allgemeiner Standard für andere Installationen übernommen werden.
+Die Werte gehören ausschließlich in **Settings → Secrets and variables → Actions → Repository secrets**, nicht in HTML-Dateien, Quellcode, Commits oder Pull Requests. Wenn eines dieser Secrets bei einem Push auf `main` fehlt, schlägt der Build absichtlich fehl, statt eine Seite mit persönlichen Platzhaltern zu veröffentlichen.
 
-## Persönliche Daten und GitHub
+## Hosting-Datenschutz
 
-Die Platzhalter werden für die öffentliche Open-Source-Version im Repository belassen. Betreiber einer eigenen Installation tragen ihre Daten in ihrer lokalen Arbeitskopie ein und veröffentlichen die fertigen Seiten mit ihrem eigenen Deployment. Persönliche Angaben sollten nicht in öffentliche Commits oder Pull Requests aufgenommen werden.
+Diese Installation verwendet Theory7 als Hosting-Anbieter. Die Datenschutzerklärung verlinkt deshalb direkt auf die offiziellen, vom Anbieter gepflegten Informationen:
 
-Für die eigene Website kann die lokale Änderung vor dem Build vorgenommen werden. Wer Änderungen am Projektcode einreichen möchte, muss die Platzhalter-Version ohne persönliche Angaben committen.
+[Datenschutz und Sicherheit – Theory7](https://www.theory7.net/de/datenschutz-und-sicherheit/)
+
+So werden Angaben zu Sicherheitsmaßnahmen, Unterauftragsverarbeitern und möglichen Datenübermittlungen nicht aus einer möglicherweise veralteten Kopie übernommen. Die konkrete Speicherdauer von Server-Protokollen wird in dieser Vorlage nicht behauptet; sie sollte bei Bedarf direkt anhand der für den eigenen Vertrag geltenden Angaben von Theory7 geklärt werden.
 
 ## Wichtig
 
-Die Seiten sind Vorlagen und keine Rechtsberatung. Vor der Veröffentlichung müssen die Angaben und die rechtliche Anwendbarkeit anhand des konkreten Angebots und Hostings geprüft werden. Die Datenschutzerklärung darf insbesondere keine pauschalen Aussagen enthalten, die beim tatsächlich verwendeten Hosting nicht zutreffen.
+Die Seiten sind Vorlagen und keine Rechtsberatung. Vor der Veröffentlichung müssen die Angaben und die rechtliche Anwendbarkeit anhand des konkreten Angebots und Hostings geprüft werden. Die Datenschutzerklärung muss außerdem aktualisiert werden, wenn sich die tatsächliche Verarbeitung durch die Anwendung ändert.
