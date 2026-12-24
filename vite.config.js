@@ -8,6 +8,8 @@ function wochenplanSinglePagePlugin() {
   const wochenplanCss = readFileSync(resolve(process.cwd(), 'public/css/wochenplan.css'), 'utf8')
   const wochenplanJs = readFileSync(resolve(process.cwd(), 'public/js/wochenplan.js'), 'utf8')
   const manualHtml = readFileSync(resolve(process.cwd(), 'public/anleitung/index.html'), 'utf8')
+  const impressumHtml = readFileSync(resolve(process.cwd(), 'public/impressum/index.html'), 'utf8')
+  const datenschutzHtml = readFileSync(resolve(process.cwd(), 'public/datenschutz/index.html'), 'utf8')
   const bodyMatch = wochenplanHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
 
   if (!bodyMatch) {
@@ -25,6 +27,23 @@ function wochenplanSinglePagePlugin() {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const pathname = new URL(req.url || '/', 'http://localhost').pathname;
+
+        const legalPages = {
+          '/impressum': impressumHtml,
+          '/impressum/': impressumHtml,
+          '/impressum/index.html': impressumHtml,
+          '/datenschutz': datenschutzHtml,
+          '/datenschutz/': datenschutzHtml,
+          '/datenschutz/index.html': datenschutzHtml,
+        }
+        const legalHtml = legalPages[pathname]
+
+        if (legalHtml && (req.method === 'GET' || req.method === 'HEAD')) {
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(req.method === 'HEAD' ? undefined : legalHtml)
+          return
+        }
 
         if ((pathname === '/anleitung' || pathname === '/anleitung/') && (req.method === 'GET' || req.method === 'HEAD')) {
           res.statusCode = 200;
