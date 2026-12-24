@@ -66,18 +66,12 @@ function wochenplanSinglePagePlugin() {
     '[Postleitzahl und Ort]': 'LEGAL_POSTAL_CITY',
     '[Land]': 'LEGAL_COUNTRY',
     '[E-Mail-Adresse]': 'LEGAL_EMAIL',
-    '[Name und Anschrift des Hosting-Anbieters]': 'HOSTING_PROVIDER_DETAILS',
-    '[Link zur Datenschutzerklärung des Hosting-Anbieters]': 'HOSTING_PRIVACY_URL',
-    '[Tatsächliche Speicherdauer laut Hosting-Anbieter eintragen]': 'SERVER_LOG_RETENTION',
   }, [
     'LEGAL_NAME',
     'LEGAL_STREET',
     'LEGAL_POSTAL_CITY',
     'LEGAL_COUNTRY',
     'LEGAL_EMAIL',
-    'HOSTING_PROVIDER_DETAILS',
-    'HOSTING_PRIVACY_URL',
-    'SERVER_LOG_RETENTION',
   ], 'Datenschutzerklärung')
 
   const bodyMatch = wochenplanHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
