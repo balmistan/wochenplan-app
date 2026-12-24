@@ -44,8 +44,8 @@ function wochenplanSinglePagePlugin() {
         ['pwa-icon-192.png', resolve(process.cwd(), 'public/pwa-icon-192.png')],
         ['pwa-icon-512.png', resolve(process.cwd(), 'public/pwa-icon-512.png')],
         ['favicon.svg', resolve(process.cwd(), 'public/favicon.svg')],
-        ['impressum/index.php', resolve(process.cwd(), 'public/impressum/index.php')],
-        ['datenschutz/index.php', resolve(process.cwd(), 'public/datenschutz/index.php')],
+        ['impressum/index.html', resolve(process.cwd(), 'public/impressum/index.html')],
+        ['datenschutz/index.html', resolve(process.cwd(), 'public/datenschutz/index.html')],
       ]
 
       this.emitFile({
