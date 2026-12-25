@@ -95,12 +95,12 @@ function wochenplanSinglePagePlugin() {
         const pathname = new URL(req.url || '/', 'http://localhost').pathname
 
         const legalPages = {
-          '/impressum': impressumHtml,
-          '/impressum/': impressumHtml,
-          '/impressum/index.html': impressumHtml,
-          '/datenschutz': datenschutzHtml,
-          '/datenschutz/': datenschutzHtml,
-          '/datenschutz/index.html': datenschutzHtml,
+          '/editor/impressum': impressumHtml,
+          '/editor/impressum/': impressumHtml,
+          '/editor/impressum/index.html': impressumHtml,
+          '/editor/datenschutz': datenschutzHtml,
+          '/editor/datenschutz/': datenschutzHtml,
+          '/editor/datenschutz/index.html': datenschutzHtml,
         }
         const legalHtml = legalPages[pathname]
 
@@ -111,7 +111,7 @@ function wochenplanSinglePagePlugin() {
           return
         }
 
-        if ((pathname === '/anleitung' || pathname === '/anleitung/') && (req.method === 'GET' || req.method === 'HEAD')) {
+        if ((pathname === '/editor/anleitung' || pathname === '/editor/anleitung/') && (req.method === 'GET' || req.method === 'HEAD')) {
           res.statusCode = 200
           res.setHeader('Content-Type', 'text/html; charset=utf-8')
           res.end(req.method === 'HEAD' ? undefined : manualHtml)
@@ -190,6 +190,7 @@ function wochenplanSinglePagePlugin() {
 }
 
 export default defineConfig({
+  base: '/editor/',
   publicDir: false,
   devtools: {
     apply: 'serve',
