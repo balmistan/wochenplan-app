@@ -1719,3 +1719,17 @@ body {
     gap: 8px;
   }
 }
+
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-bottom: 10px;
+}
+
+.legal-links a {
+  color: #294d7b;
+  font-weight: 650;
+}

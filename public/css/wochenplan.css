@@ -534,3 +534,18 @@ td[data-code] {
         padding: 0;
     }
 }
+
+
+.legal-menu-link {
+    display: block;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--md-text);
+    text-decoration: none;
+    font-size: 0.92rem;
+}
+
+.legal-menu-link:hover {
+    background: var(--md-surface-container);
+}
