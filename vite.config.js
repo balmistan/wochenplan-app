@@ -66,6 +66,8 @@ function wochenplanSinglePagePlugin() {
     '[Postleitzahl und Ort]': 'LEGAL_POSTAL_CITY',
     '[Land]': 'LEGAL_COUNTRY',
     '[E-Mail-Adresse]': 'LEGAL_EMAIL',
+    '[Name des Hosting-Anbieters]': 'HOSTING_PROVIDER_NAME',
+    '[Link zur Datenschutzerklärung des Hosting-Anbieters]': 'HOSTING_PRIVACY_URL',
   }, [
     'LEGAL_NAME',
     'LEGAL_STREET',
