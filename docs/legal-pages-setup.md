@@ -7,10 +7,10 @@ Die Seiten für Impressum und Datenschutzerklärung sind statische HTML-Dateien.
 - `public/impressum/index.html` – Impressum
 - `public/datenschutz/index.html` – Datenschutzerklärung
 
-Vite übernimmt beide Seiten beim Build nach `dist/impressum/index.html` und `dist/datenschutz/index.html`. Die URLs bleiben:
+Vite übernimmt beide Seiten beim Build nach `dist/impressum/index.html` und `dist/datenschutz/index.html`. In der offiziellen Installation unter `balmistan.de/editor/` sind sie erreichbar unter:
 
-- `/impressum/`
-- `/datenschutz/`
+- `/editor/impressum/`
+- `/editor/datenschutz/`
 
 ## Persönliche Angaben und GitHub Actions
 

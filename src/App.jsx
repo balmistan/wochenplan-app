@@ -796,8 +796,8 @@ function App() {
 
       <footer className="github-footer">
         <nav className="legal-links" aria-label="Rechtliche Informationen">
-          <a href="/impressum/">Impressum</a>
-          <a href="/datenschutz/">Datenschutzerklärung</a>
+          <a href={`${import.meta.env.BASE_URL}impressum/`}>Impressum</a>
+          <a href={`${import.meta.env.BASE_URL}datenschutz/`}>Datenschutzerklärung</a>
         </nav>
         <a href="https://github.com/balmistan/wochenplan-app/issues/new" target="_blank" rel="noopener noreferrer">
           Verbesserung vorschlagen oder Fehler melden

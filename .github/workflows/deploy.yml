@@ -34,10 +34,18 @@ jobs:
           chmod 600 ~/.ssh/theory7_key
           ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
+      - name: Create application directory
+        env:
+          SSH_HOST: ${{ secrets.THEORY7_SSH_HOST }}
+          SSH_USER: ${{ secrets.THEORY7_SSH_USER }}
+          SSH_PORT: ${{ secrets.THEORY7_SSH_PORT }}
+        run: |
+          ssh -i ~/.ssh/theory7_key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'mkdir -p ~/public_html/editor'
+
       - name: Deploy dist to Theory7
         env:
           SSH_HOST: ${{ secrets.THEORY7_SSH_HOST }}
           SSH_USER: ${{ secrets.THEORY7_SSH_USER }}
           SSH_PORT: ${{ secrets.THEORY7_SSH_PORT }}
         run: |
-          scp -i ~/.ssh/theory7_key -P "$SSH_PORT" -r dist/. "$SSH_USER@$SSH_HOST:domains/balmistan.de/public_html/"
+          scp -i ~/.ssh/theory7_key -P "$SSH_PORT" -r dist/. "$SSH_USER@$SSH_HOST:public_html/editor/"
