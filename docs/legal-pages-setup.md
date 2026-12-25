@@ -26,11 +26,11 @@ Die Werte gehören ausschließlich in **Settings → Secrets and variables → A
 
 ## Hosting-Datenschutz
 
-Diese Installation verwendet Theory7 als Hosting-Anbieter. Die Datenschutzerklärung verlinkt deshalb direkt auf die offiziellen, vom Anbieter gepflegten Informationen:
+Die Repository-Vorlage enthält Platzhalter für den Namen des Hosting-Anbieters und den Link zu dessen Datenschutzerklärung. Wer die Anwendung selbst hostet, ersetzt diese Angaben in `public/datenschutz/index.html` durch die Daten des tatsächlich verwendeten Anbieters.
 
-[Datenschutz und Sicherheit – Theory7](https://www.theory7.net/de/datenschutz-und-sicherheit/)
+Für die offizielle Installation auf `balmistan.de` setzt der GitHub-Actions-Build auf `main` automatisch **Theory7 B.V.** und den Link zu den offiziellen Datenschutzinformationen ein. Diese Angaben werden nicht in die öffentliche Repository-Vorlage übernommen.
 
-So werden Angaben zu Sicherheitsmaßnahmen, Unterauftragsverarbeitern und möglichen Datenübermittlungen nicht aus einer möglicherweise veralteten Kopie übernommen. Die konkrete Speicherdauer von Server-Protokollen wird in dieser Vorlage nicht behauptet; sie sollte bei Bedarf direkt anhand der für den eigenen Vertrag geltenden Angaben von Theory7 geklärt werden.
+Die Speicherdauer von Server-Protokollen muss anhand der Angaben und Vereinbarungen mit dem jeweils eingesetzten Hosting-Anbieter geprüft werden; es wird keine pauschale Frist vorgegeben.
 
 ## Wichtig
 
