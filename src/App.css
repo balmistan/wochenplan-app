@@ -76,6 +76,14 @@ textarea {
   line-height: 1.5;
 }
 
+.save-feedback {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  color: #29415f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .file-actions-panel {
   display: flex;
   align-items: center;
