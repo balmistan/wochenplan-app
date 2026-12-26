@@ -43,6 +43,8 @@ function App() {
   const [savedVersions, setSavedVersions] = useState([]);
   const [currentVersionId, setCurrentVersionId] = useState(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveFeedback, setSaveFeedback] = useState('');
   const [dialog, setDialog] = useState(null);
 
   useEffect(() => {
@@ -330,24 +332,51 @@ function App() {
   }
 
   async function handleSave() {
-    if (!data) return;
+    if (!data || isSaving) return;
     if (!hasUnsavedChanges) {
-      setStatus('Keine Änderung zu speichern!');
+      const message = 'Keine Änderung zu speichern.';
+      setStatus(message);
+      setSaveFeedback(message);
       return;
     }
 
+    setIsSaving(true);
+    setSaveFeedback('Speichern läuft …');
+    setStatus('Die neue Version wird im lokalen Speicher abgelegt.');
+
     try {
       const normalized = normalizePlanData(data);
+      validatePlanData(normalized);
       const versionId = await saveVersion(fileName || 'daten.json', normalized);
-      await refreshSavedVersions();
+      const savedVersion = await loadVersion(versionId);
+
+      if (!savedVersion) {
+        throw new Error('Die gespeicherte Version konnte nicht wiedergefunden werden.');
+      }
+
       setData(normalized);
       setCurrentVersionId(versionId);
       setHasUnsavedChanges(false);
       updateJsonText(normalized);
-      setStatus(`✓ Erfolgreich gespeichert: ${fileName || 'daten.json'} – Version #${versionId}.`);
+
+      const successMessage = `✓ Erfolgreich gespeichert: ${fileName || 'daten.json'} – Version #${versionId}.`;
+      setStatus(successMessage);
+      setSaveFeedback(successMessage);
+
+      try {
+        await refreshSavedVersions();
+      } catch (refreshError) {
+        console.error('Version list refresh failed after successful save:', refreshError);
+        setStatus(`${successMessage} Die Versionsliste konnte nicht aktualisiert werden.`);
+        setSaveFeedback(successMessage);
+      }
     } catch (error) {
       console.error(error);
-      setStatus('Fehler beim Speichern im lokalen Speicher.');
+      const errorMessage = `Fehler beim Speichern: ${error.message || 'Lokaler Speicher nicht verfügbar.'}`;
+      setStatus(errorMessage);
+      setSaveFeedback(errorMessage);
+    } finally {
+      setIsSaving(false);
     }
   }
 
@@ -729,10 +758,11 @@ function App() {
               <button className="button button-secondary" onClick={handleDownload}>
                 JSON herunterladen
               </button>
-              <button className="button button-primary" onClick={handleSave}>
-                Lokal speichern
+              <button className="button button-primary" onClick={handleSave} disabled={isSaving}>
+                {isSaving ? 'Speichern …' : 'Lokal speichern'}
               </button>
             </div>
+            <p className="save-feedback" role="status" aria-live="polite">{saveFeedback}</p>
           </section>
 
           {showJsonEditor && (
