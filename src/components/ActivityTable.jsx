@@ -1,4 +1,7 @@
+import { useRef } from 'react';
+
 export default function ActivityTable({ availableDays, selectedDay, selectedTable, infoRow, activities, selectedRow, onSelectRow, getInfoText }) {
+  const pointerStart = useRef(null);
   const weekday = availableDays.find(day => day.key === selectedDay)?.label ?? '';
   const shortDay = weekday.slice(0, 2);
 
@@ -122,7 +125,29 @@ export default function ActivityTable({ availableDays, selectedDay, selectedTabl
                 <tr
                   key={index}
                   className={selectedRow === index ? 'selected' : ''}
-                  onPointerDown={() => onSelectRow(index)}
+                  onPointerDown={event => {
+                    pointerStart.current = {
+                      pointerId: event.pointerId,
+                      x: event.clientX,
+                      y: event.clientY,
+                      index
+                    };
+                  }}
+                  onPointerUp={event => {
+                    const start = pointerStart.current;
+                    pointerStart.current = null;
+
+                    if (!start || start.pointerId !== event.pointerId) return;
+
+                    const movedX = event.clientX - start.x;
+                    const movedY = event.clientY - start.y;
+                    if (Math.hypot(movedX, movedY) <= 10) {
+                      onSelectRow(start.index);
+                    }
+                  }}
+                  onPointerCancel={() => {
+                    pointerStart.current = null;
+                  }}
                   tabIndex={0}
                   onKeyDown={event => {
                     if (event.key === 'Enter' || event.key === ' ') {
