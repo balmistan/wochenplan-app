@@ -25,23 +25,40 @@ export async function saveVersion(fileName, data) {
   const db = await openDatabase();
 
   return new Promise((resolve, reject) => {
+    let settled = false;
     const transaction = db.transaction(STORE_NAME, 'readwrite');
-
     const request = transaction.objectStore(STORE_NAME).add({
       fileName,
       data,
       updatedAt: new Date().toISOString()
     });
 
+    const finish = (callback, value) => {
+      if (settled) return;
+      settled = true;
+      db.close();
+      callback(value);
+    };
+
+    request.onerror = () => {
+      finish(reject, request.error || new Error('Die neue Version konnte nicht gespeichert werden.'));
+    };
+
     transaction.oncomplete = () => {
       const versionId = request.result;
-      db.close();
-      resolve(versionId);
+      if (versionId === undefined) {
+        finish(reject, new Error('Für die gespeicherte Version wurde keine Versionsnummer zurückgegeben.'));
+        return;
+      }
+      finish(resolve, versionId);
     };
 
     transaction.onerror = () => {
-      db.close();
-      reject(transaction.error);
+      finish(reject, transaction.error || new Error('Fehler beim Speichern im lokalen Speicher.'));
+    };
+
+    transaction.onabort = () => {
+      finish(reject, transaction.error || new Error('Der Speichervorgang wurde abgebrochen.'));
     };
   });
 }
