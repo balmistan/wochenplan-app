@@ -122,7 +122,7 @@ export default function ActivityTable({ availableDays, selectedDay, selectedTabl
                 <tr
                   key={index}
                   className={selectedRow === index ? 'selected' : ''}
-                  onClick={() => onSelectRow(index)}
+                  onPointerDown={() => onSelectRow(index)}
                   tabIndex={0}
                   onKeyDown={event => {
                     if (event.key === 'Enter' || event.key === ' ') {
