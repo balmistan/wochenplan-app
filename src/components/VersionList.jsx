@@ -24,7 +24,7 @@ export default function VersionList({
           <div className="version-item version-item-draft">
             <div className="version-details">
               <strong>{fileName || 'daten.json'} – Aktuelle Bearbeitung</strong>
-              <span className="current-version-label">Noch nicht gespeichert</span>
+              <span className="current-version-label">Aktuell geöffnet · nicht gespeicherter Entwurf</span>
               {currentVersionId && <span>Ausgehend von Version #{currentVersionId}</span>}
               <span>Automatisch als Entwurf im Browser gesichert</span>
             </div>
