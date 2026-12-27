@@ -49,7 +49,7 @@ function App() {
 
   useEffect(() => {
     if (!saveFeedback) return undefined;
-    const timeoutId = window.setTimeout(() => setSaveFeedback(''), 3500);
+    const timeoutId = window.setTimeout(() => setSaveFeedback(''), 6000);
     return () => window.clearTimeout(timeoutId);
   }, [saveFeedback]);
   const saveInProgress = useRef(false);
