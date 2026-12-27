@@ -627,13 +627,14 @@ function App() {
 
       {data && (
         <>
-          <section className="panel info-editor-panel">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">ALLGEMEINE DATEN</p>
-                <h2>Version und Arbeitsort</h2>
-              </div>
-            </div>
+          <details className="compact-disclosure">
+            <summary>
+              <span>
+                <strong>Version und Arbeitsort</strong>
+                <small>Selten benötigte allgemeine Angaben</small>
+              </span>
+            </summary>
+            <section className="panel info-editor-panel compact-disclosure-content">
             <div className="edit-grid">
               <div className="field">
                 <label htmlFor="plan-version">Version</label>
@@ -654,7 +655,8 @@ function App() {
                 />
               </div>
             </div>
-          </section>
+            </section>
+          </details>
 
           <section className="toolbar panel">
             <DaySelector
@@ -781,10 +783,20 @@ function App() {
             )}
           </section>
 
-          <ZielbildEditor
-            zielbild={data.zielbild ?? {}}
-            onChange={updateZielbild}
-          />
+          <details className="compact-disclosure">
+            <summary>
+              <span>
+                <strong>Zielbilder bearbeiten</strong>
+                <small>{Object.keys(data.zielbild ?? {}).length} Einträge</small>
+              </span>
+            </summary>
+            <div className="compact-disclosure-content">
+              <ZielbildEditor
+                zielbild={data.zielbild ?? {}}
+                onChange={updateZielbild}
+              />
+            </div>
+          </details>
 
           <section className="bottom-actions">
             <button className="button button-secondary" onClick={() => setShowJsonEditor(value => !value)}>
