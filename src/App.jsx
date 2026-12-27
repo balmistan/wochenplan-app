@@ -97,7 +97,7 @@ function App() {
         const normalized = normalizePlanData(version.data);
         setData(normalized);
         setFileName(version.fileName || 'daten.json');
-      setIsBrowserStoredSource(false);
+        setIsBrowserStoredSource(false);
         setCurrentVersionId(version.id);
         setHasUnsavedChanges(false);
         setEditorText(JSON.stringify(normalized, null, 2));
