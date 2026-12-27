@@ -2,11 +2,13 @@ export default function VersionList({
   versions,
   currentVersionId,
   fileName,
+  isBrowserStoredSource,
   hasUnsavedChanges,
   onOpen,
   onDelete,
 }) {
-  if (versions.length === 0 && !hasUnsavedChanges) return null;
+  const hasCurrentBrowserFile = isBrowserStoredSource && !hasUnsavedChanges;
+  if (versions.length === 0 && !hasUnsavedChanges && !hasCurrentBrowserFile) return null;
 
   return (
     <section className="panel versions-panel">
@@ -25,6 +27,15 @@ export default function VersionList({
               <span className="current-version-label">Noch nicht gespeichert</span>
               {currentVersionId && <span>Ausgehend von Version #{currentVersionId}</span>}
               <span>Automatisch als Entwurf im Browser gesichert</span>
+            </div>
+          </div>
+        )}
+        {hasCurrentBrowserFile && (
+          <div className="version-item version-item-current">
+            <div className="version-details">
+              <strong>Datei {fileName || 'daten.json'}</strong>
+              <span className="current-version-label">Im Browser gespeichert</span>
+              <span>Aktuell geöffnete Planung</span>
             </div>
           </div>
         )}
