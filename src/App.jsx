@@ -46,6 +46,12 @@ function App() {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saveFeedback, setSaveFeedback] = useState('');
+
+  useEffect(() => {
+    if (!saveFeedback) return undefined;
+    const timeoutId = window.setTimeout(() => setSaveFeedback(''), 3500);
+    return () => window.clearTimeout(timeoutId);
+  }, [saveFeedback]);
   const saveInProgress = useRef(false);
   const [dialog, setDialog] = useState(null);
   const [showQuickMenu, setShowQuickMenu] = useState(false);
@@ -808,7 +814,6 @@ function App() {
             <button className="button button-secondary" onClick={() => setShowJsonEditor(value => !value)}>
               {showJsonEditor ? 'JSON-Editor schließen' : 'JSON-Editor anzeigen'}
             </button>
-            <p className="save-feedback" role="status" aria-live="polite">{saveFeedback}</p>
           </section>
 
           {showJsonEditor && (
@@ -879,6 +884,12 @@ function App() {
           Verbesserung vorschlagen oder Fehler melden
         </a>
       </footer>
+
+      {saveFeedback && (
+        <div className="save-toast" role="status" aria-live="polite">
+          {saveFeedback}
+        </div>
+      )}
 
       <nav className="quick-action-bar" aria-label="Hauptmenü">
         <button
