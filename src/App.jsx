@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 // These effects hydrate local data and reconcile selections after data changes.
 /* eslint-disable react-hooks/set-state-in-effect */
@@ -45,6 +45,7 @@ function App() {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saveFeedback, setSaveFeedback] = useState('');
+  const saveInProgress = useRef(false);
   const [dialog, setDialog] = useState(null);
 
   useEffect(() => {
@@ -332,7 +333,7 @@ function App() {
   }
 
   async function handleSave() {
-    if (!data || isSaving) return;
+    if (!data || isSaving || saveInProgress.current) return;
     if (!hasUnsavedChanges) {
       const message = 'Keine Änderung zu speichern.';
       setStatus(message);
@@ -340,6 +341,7 @@ function App() {
       return;
     }
 
+    saveInProgress.current = true;
     setIsSaving(true);
     setSaveFeedback('Speichern läuft …');
     setStatus('Die neue Version wird im lokalen Speicher abgelegt.');
@@ -376,6 +378,7 @@ function App() {
       setStatus(errorMessage);
       setSaveFeedback(errorMessage);
     } finally {
+      saveInProgress.current = false;
       setIsSaving(false);
     }
   }
@@ -758,7 +761,7 @@ function App() {
               <button className="button button-secondary" onClick={handleDownload}>
                 JSON herunterladen
               </button>
-              <button className="button button-primary" onClick={handleSave} disabled={isSaving}>
+              <button className="button button-primary" onPointerDown={handleSave} onClick={handleSave} disabled={isSaving}>
                 {isSaving ? 'Speichern …' : 'Lokal speichern'}
               </button>
             </div>
