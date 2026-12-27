@@ -12,6 +12,7 @@ export default function FileActions({ onFileChange, onExampleLoad }) {
         <label className="button button-primary upload-button">
           JSON-Datei auswählen
           <input
+            id="plan-json-file"
             type="file"
             accept=".json,application/json"
             onChange={onFileChange}
