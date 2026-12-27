@@ -490,7 +490,17 @@ function App() {
       setHasUnsavedChanges(false);
       updateJsonText(normalized);
 
-      const successMessage = `✓ Erfolgreich gespeichert: ${fileName || 'daten.json'} – Version #${versionId}.`;
+      let viewerSyncFailed = false;
+      try {
+        window.localStorage.setItem('wochenplanDatenV1', JSON.stringify(normalized));
+      } catch (storageError) {
+        viewerSyncFailed = true;
+        console.error('Die Visualisieren-Daten konnten nicht aktualisiert werden:', storageError);
+      }
+
+      const successMessage = viewerSyncFailed
+        ? `✓ Lokal gespeichert: ${fileName || 'daten.json'} – Version #${versionId}. Visualisieren konnte nicht synchronisiert werden.`
+        : `✓ Erfolgreich gespeichert: ${fileName || 'daten.json'} – Version #${versionId}. Auch Visualisieren wurde aktualisiert.`;
       setStatus(successMessage);
       setSaveFeedback(successMessage);
 
