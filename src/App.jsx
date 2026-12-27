@@ -105,7 +105,17 @@ function App() {
 
         if (openedFromViewer) return;
 
-        if (savedDraft) {
+        const draftTime = savedDraft ? Date.parse(savedDraft.updatedAt || '') : NaN;
+        const latestTime = version ? Date.parse(version.updatedAt || '') : NaN;
+        const draftIsNewer = Boolean(
+          savedDraft && (
+            !version ||
+            !Number.isFinite(latestTime) ||
+            (Number.isFinite(draftTime) && draftTime > latestTime)
+          )
+        );
+
+        if (draftIsNewer) {
           const normalizedDraft = normalizePlanData(savedDraft.data);
           setData(normalizedDraft);
           setFileName(savedDraft.fileName || 'daten.json');
