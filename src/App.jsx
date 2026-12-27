@@ -32,6 +32,7 @@ import warehousePlanData from './data/Beispiel.json';
 function App() {
   const [data, setData] = useState(null);
   const [fileName, setFileName] = useState('');
+  const [isBrowserStoredSource, setIsBrowserStoredSource] = useState(false);
   const [status, setStatus] = useState('Bitte eine JSON-Datei laden oder die Beispieldaten öffnen.');
   const [selectedDay, setSelectedDay] = useState('montagtabelle');
   const [showDayMenu, setShowDayMenu] = useState(false);
@@ -63,6 +64,7 @@ function App() {
           const normalized = normalizePlanData(parsed);
           setData(normalized);
           setFileName('wochenplan-daten.json');
+          setIsBrowserStoredSource(true);
           setCurrentVersionId(null);
           setHasUnsavedChanges(false);
           setEditorText(JSON.stringify(normalized, null, 2));
@@ -89,6 +91,7 @@ function App() {
         const normalized = normalizePlanData(version.data);
         setData(normalized);
         setFileName(version.fileName || 'daten.json');
+      setIsBrowserStoredSource(false);
         setCurrentVersionId(version.id);
         setHasUnsavedChanges(false);
         setEditorText(JSON.stringify(normalized, null, 2));
@@ -166,6 +169,7 @@ function App() {
       const normalized = normalizePlanData(version.data);
       setData(normalized);
       setFileName(version.fileName || 'daten.json');
+      setIsBrowserStoredSource(false);
       setCurrentVersionId(version.id);
       setHasUnsavedChanges(false);
       setSelectedDay(DAYS.find(day => Array.isArray(normalized[day.key]))?.key ?? 'montagtabelle');
@@ -237,6 +241,7 @@ function App() {
       validatePlanData(normalized);
       setData(normalized);
       setFileName(exampleFileName);
+      setIsBrowserStoredSource(false);
       setCurrentVersionId(null);
       setHasUnsavedChanges(false);
       setSelectedDay('montagtabelle');
@@ -265,6 +270,7 @@ function App() {
 
       setData(normalized);
       setFileName(file.name);
+      setIsBrowserStoredSource(false);
       setCurrentVersionId(versionId);
       setHasUnsavedChanges(false);
       setSelectedDay(DAYS.find(day => Array.isArray(normalized[day.key]))?.key ?? 'montagtabelle');
@@ -702,7 +708,7 @@ function App() {
               <span className="muted-label">Datei</span>
               <strong>{fileName}</strong>
               <span className="version-state">
-                {currentVersionId ? `Version #${currentVersionId}` : 'Noch nicht gespeichert'}
+                {currentVersionId ? `Version #${currentVersionId}` : isBrowserStoredSource ? 'Im Browser gespeichert' : 'Noch nicht gespeichert'}
                 {hasUnsavedChanges ? ' · Änderungen nicht gespeichert' : ''}
               </span>
             </div>
