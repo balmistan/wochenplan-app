@@ -111,6 +111,31 @@ export async function loadVersions() {
 }
 
 
+export async function clearVersions() {
+  const db = await openDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(STORE_NAME, 'readwrite');
+    transaction.objectStore(STORE_NAME).clear();
+
+    transaction.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+
+    transaction.onerror = () => {
+      db.close();
+      reject(transaction.error || new Error('Die lokal gespeicherten Versionen konnten nicht gelöscht werden.'));
+    };
+
+    transaction.onabort = () => {
+      db.close();
+      reject(transaction.error || new Error('Das Löschen wurde abgebrochen.'));
+    };
+  });
+}
+
+
 export async function deleteVersion(id) {
   const db = await openDatabase();
 
