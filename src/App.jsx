@@ -226,6 +226,22 @@ function App() {
     }
   }
 
+  function persistAutomaticDraft(nextData, selection = {}) {
+    try {
+      window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
+        data: nextData,
+        fileName,
+        currentVersionId,
+        selectedDay,
+        selectedTable,
+        ...selection,
+        updatedAt: new Date().toISOString(),
+      }));
+    } catch (error) {
+      console.error('Der automatische Entwurf konnte nicht sofort gesichert werden:', error);
+    }
+  }
+
   function updateJsonText(nextData) {
     setEditorText(JSON.stringify(nextData, null, 2));
   }
@@ -370,6 +386,7 @@ function App() {
 
     const nextData = cloneData(data);
     nextData[field] = String(value ?? '');
+    persistAutomaticDraft(nextData);
     setData(nextData);
     updateJsonText(nextData);
     setHasUnsavedChanges(true);
@@ -405,6 +422,7 @@ function App() {
       table.unshift([updatedValue]);
     }
 
+    persistAutomaticDraft(nextData);
     setData(nextData);
     updateJsonText(nextData);
     setHasUnsavedChanges(true);
@@ -423,6 +441,7 @@ function App() {
       row[fieldIndex] = String(value ?? '');
     }
 
+    persistAutomaticDraft(nextData);
     setData(nextData);
     updateJsonText(nextData);
     setHasUnsavedChanges(true);
@@ -434,6 +453,7 @@ function App() {
 
     const nextData = cloneData(data);
     nextData.zielbild = nextZielbild;
+    persistAutomaticDraft(nextData);
     setData(nextData);
     updateJsonText(nextData);
     setHasUnsavedChanges(true);
@@ -511,7 +531,8 @@ function App() {
       onConfirm: () => {
         const nextData = cloneData(data);
         nextData[selectedDay][selectedTable].splice(selectedActivity.index, 1);
-        setData(nextData);
+        persistAutomaticDraft(nextData);
+    setData(nextData);
         updateJsonText(nextData);
         setSelectedRow(null);
         setHasUnsavedChanges(true);
@@ -530,6 +551,7 @@ function App() {
 
     nextData[selectedDay][selectedTable].splice(newIndex, 0, newRow);
 
+    persistAutomaticDraft(nextData, { selectedTable: newIndex });
     setData(nextData);
     updateJsonText(nextData);
     setSelectedRow(newIndex);
@@ -546,6 +568,7 @@ function App() {
 
     nextData[selectedDay][selectedTable].splice(newIndex, 0, newRow);
 
+    persistAutomaticDraft(nextData, { selectedTable: newIndex });
     setData(nextData);
     updateJsonText(nextData);
     setSelectedRow(newIndex);
@@ -563,6 +586,7 @@ function App() {
     const newTable = [infoRow, ['', '', ['', 'blue'], '', '']];
 
     nextData[selectedDay].splice(insertIndex, 0, newTable);
+    persistAutomaticDraft(nextData, { selectedTable: insertIndex });
     setData(nextData);
     updateJsonText(nextData);
     setSelectedTable(insertIndex);
@@ -588,6 +612,7 @@ function App() {
         const nextData = cloneData(data);
         nextData[selectedDay].splice(selectedTable, 1);
         const nextIndex = Math.min(selectedTable, nextData[selectedDay].length - 1);
+        persistAutomaticDraft(nextData, { selectedTable: nextIndex });
         setData(nextData);
         updateJsonText(nextData);
         setSelectedTable(nextIndex);
