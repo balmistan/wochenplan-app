@@ -1860,3 +1860,94 @@ body {
 .quick-more-menu .quick-menu-danger:focus-visible {
   background: #fff0ef;
 }
+
+
+/* Compact, closed-by-default sections for rarely changed information. */
+.compact-disclosure {
+  margin: 0 0 12px;
+  border: 1px solid #dce4ef;
+  border-radius: 14px;
+  background: #f7f9fc;
+}
+
+.compact-disclosure > summary {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 15px;
+  color: #294d7b;
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.compact-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.compact-disclosure > summary::after {
+  content: '+';
+  flex: 0 0 auto;
+  color: #315d9b;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.compact-disclosure[open] > summary::after {
+  content: '−';
+}
+
+.compact-disclosure > summary span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.compact-disclosure > summary strong {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.compact-disclosure > summary small {
+  color: #68778a;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.compact-disclosure > summary:focus-visible {
+  outline: 2px solid #315d9b;
+  outline-offset: -3px;
+  border-radius: 13px;
+}
+
+.compact-disclosure-content {
+  margin: 0;
+}
+
+.compact-disclosure-content.info-editor-panel {
+  border: 0;
+  border-top: 1px solid #dce4ef;
+  border-radius: 0 0 14px 14px;
+  box-shadow: none;
+}
+
+.compact-disclosure-content .zielbild-panel {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #dce4ef;
+  border-radius: 0 0 14px 14px;
+  box-shadow: none;
+}
+
+.privacy-disclosure {
+  margin-top: 12px;
+}
+
+.privacy-disclosure .privacy-panel {
+  border-top: 1px solid #dce4ef;
+  border-radius: 0 0 14px 14px;
+}
