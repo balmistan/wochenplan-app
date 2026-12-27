@@ -25,7 +25,7 @@ import {
   normalizePlanData,
   validatePlanData,
 } from './services/planService';
-import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersion } from './database/versionDatabase';
+import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersion, clearVersions } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
 import warehousePlanData from './data/Beispiel.json';
 
@@ -178,6 +178,28 @@ function App() {
       console.error(error);
       setStatus('Die lokale Version konnte nicht geöffnet werden.');
     }
+  }
+
+
+  function handleClearBrowserData() {
+    setShowQuickMenu(false);
+    setDialog({
+      title: 'Lokal gespeicherte Daten löschen?',
+      message: 'Alle im Browser gespeicherten Wochenplan-Versionen werden dauerhaft gelöscht. Die aktuell geöffnete Planung bleibt bis zum Neuladen geöffnet, ist danach aber nicht mehr gespeichert. Heruntergeladene JSON-Dateien werden nicht gelöscht.',
+      confirmLabel: 'Daten löschen',
+      onConfirm: async () => {
+        try {
+          await clearVersions();
+          setSavedVersions([]);
+          setCurrentVersionId(null);
+          if (data) setHasUnsavedChanges(true);
+          setStatus('Alle lokal gespeicherten Versionen wurden aus diesem Browser gelöscht. Die aktuell geöffnete Planung ist nicht gespeichert.');
+        } catch (error) {
+          console.error(error);
+          setStatus('Die lokal gespeicherten Versionen konnten nicht gelöscht werden.');
+        }
+      },
+    });
   }
 
 
@@ -887,6 +909,9 @@ function App() {
             <button type="button" onClick={() => { handleDownload(); setShowQuickMenu(false); }} disabled={!data}>JSON herunterladen</button>
             <button type="button" onClick={() => { setShowJsonEditor(value => !value); setShowQuickMenu(false); }} disabled={!data}>
               {showJsonEditor ? 'JSON-Editor schließen' : 'JSON-Editor anzeigen'}
+            </button>
+            <button type="button" className="quick-menu-danger" onClick={handleClearBrowserData} disabled={savedVersions.length === 0}>
+              Browserdaten löschen
             </button>
           </div>
         )}
