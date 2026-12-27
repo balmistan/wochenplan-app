@@ -694,6 +694,7 @@ function App() {
         versions={savedVersions}
         currentVersionId={currentVersionId}
         fileName={fileName}
+        isBrowserStoredSource={isBrowserStoredSource}
         hasUnsavedChanges={hasUnsavedChanges}
         onOpen={handleOpenVersion}
         onDelete={handleDeleteVersion}
