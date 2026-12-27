@@ -1850,3 +1850,13 @@ body {
     padding-bottom: 0;
   }
 }
+
+
+.quick-more-menu .quick-menu-danger {
+  color: #a12c2c;
+}
+
+.quick-more-menu .quick-menu-danger:hover,
+.quick-more-menu .quick-menu-danger:focus-visible {
+  background: #fff0ef;
+}
