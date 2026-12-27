@@ -83,6 +83,7 @@ function App() {
           validatePlanData(parsed);
 
           const normalized = normalizePlanData(parsed);
+          window.localStorage.removeItem(DRAFT_STORAGE_KEY);
           setData(normalized);
           setFileName('wochenplan-daten.json');
           setIsBrowserStoredSource(true);
