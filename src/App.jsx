@@ -29,6 +29,8 @@ import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersio
 import { readJsonFile } from './services/jsonService';
 import warehousePlanData from './data/Beispiel.json';
 
+const DRAFT_STORAGE_KEY = 'wochenplan-editor-draft-v1';
+
 function App() {
   const [data, setData] = useState(null);
   const [fileName, setFileName] = useState('');
@@ -58,6 +60,19 @@ function App() {
 
   useEffect(() => {
     let openedFromViewer = false;
+    let savedDraft = null;
+
+    try {
+      const draftText = window.localStorage.getItem(DRAFT_STORAGE_KEY);
+      if (draftText) {
+        const parsedDraft = JSON.parse(draftText);
+        validatePlanData(parsedDraft.data);
+        savedDraft = parsedDraft;
+      }
+    } catch (error) {
+      console.error('Die automatische Entwurfsicherung konnte nicht gelesen werden:', error);
+      window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+    }
 
     if (new URLSearchParams(window.location.search).get('from') === 'wochenplan') {
       try {
@@ -87,10 +102,29 @@ function App() {
       .then(([version, versions]) => {
         setSavedVersions(versions);
 
-        if (openedFromViewer || !version) {
-          if (!openedFromViewer) {
-            setStatus('Keine lokal gespeicherten Daten vorhanden.');
-          }
+        if (openedFromViewer) return;
+
+        if (savedDraft) {
+          const normalizedDraft = normalizePlanData(savedDraft.data);
+          setData(normalizedDraft);
+          setFileName(savedDraft.fileName || 'daten.json');
+          setIsBrowserStoredSource(false);
+          setCurrentVersionId(savedDraft.currentVersionId ?? null);
+          setHasUnsavedChanges(true);
+          setSelectedDay(
+            DAYS.some(day => day.key === savedDraft.selectedDay && Array.isArray(normalizedDraft[day.key]))
+              ? savedDraft.selectedDay
+              : (DAYS.find(day => Array.isArray(normalizedDraft[day.key]))?.key ?? 'montagtabelle')
+          );
+          setSelectedTable(Number.isInteger(savedDraft.selectedTable) ? savedDraft.selectedTable : 0);
+          setSelectedRow(null);
+          setEditorText(JSON.stringify(normalizedDraft, null, 2));
+          setStatus('Nicht gespeicherte Änderungen wurden aus dem automatischen Entwurf wiederhergestellt.');
+          return;
+        }
+
+        if (!version) {
+          setStatus('Keine lokal gespeicherten Daten vorhanden.');
           return;
         }
 
@@ -156,6 +190,31 @@ function App() {
     }
   }, [selectedTable, tables.length]);
 
+  useEffect(() => {
+    if (!data || !hasUnsavedChanges) return;
+
+    try {
+      window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
+        data,
+        fileName,
+        currentVersionId,
+        selectedDay,
+        selectedTable,
+        updatedAt: new Date().toISOString(),
+      }));
+    } catch (error) {
+      console.error('Der automatische Entwurf konnte nicht gespeichert werden:', error);
+    }
+  }, [data, fileName, currentVersionId, selectedDay, selectedTable, hasUnsavedChanges]);
+
+  function clearAutomaticDraft() {
+    try {
+      window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+    } catch (error) {
+      console.error('Der automatische Entwurf konnte nicht gelöscht werden:', error);
+    }
+  }
+
   function updateJsonText(nextData) {
     setEditorText(JSON.stringify(nextData, null, 2));
   }
@@ -173,6 +232,7 @@ function App() {
       }
 
       const normalized = normalizePlanData(version.data);
+      clearAutomaticDraft();
       setData(normalized);
       setFileName(version.fileName || 'daten.json');
       setIsBrowserStoredSource(false);
@@ -245,6 +305,7 @@ function App() {
     try {
       const normalized = normalizePlanData(exampleData);
       validatePlanData(normalized);
+      clearAutomaticDraft();
       setData(normalized);
       setFileName(exampleFileName);
       setIsBrowserStoredSource(false);
@@ -273,6 +334,7 @@ function App() {
 
       const versionId = await saveVersion(file.name, normalized);
       await refreshSavedVersions();
+      clearAutomaticDraft();
 
       setData(normalized);
       setFileName(file.name);
@@ -391,6 +453,7 @@ function App() {
         throw new Error('Die gespeicherte Version konnte nicht wiedergefunden werden.');
       }
 
+      clearAutomaticDraft();
       setData(normalized);
       setCurrentVersionId(versionId);
       setHasUnsavedChanges(false);
@@ -629,6 +692,7 @@ function App() {
       <VersionList
         versions={savedVersions}
         currentVersionId={currentVersionId}
+        fileName={fileName}
         hasUnsavedChanges={hasUnsavedChanges}
         onOpen={handleOpenVersion}
         onDelete={handleDeleteVersion}
