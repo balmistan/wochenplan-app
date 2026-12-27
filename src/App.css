@@ -1741,3 +1741,112 @@ body {
   color: #294d7b;
   font-weight: 650;
 }
+
+
+/* Fixed bottom command menu: available while scrolling on touch and desktop devices. */
+.app {
+  padding-bottom: 112px;
+}
+
+.quick-action-bar {
+  position: fixed;
+  z-index: 900;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  display: grid;
+  width: min(720px, calc(100% - 24px));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px;
+  margin: 0 auto;
+  border: 1px solid #d5deeb;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 8px 28px rgba(20, 39, 66, .18);
+  backdrop-filter: blur(14px);
+}
+
+.quick-action {
+  display: flex;
+  min-width: 0;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 2px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: #294d7b;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.quick-action:hover,
+.quick-action:focus-visible {
+  outline: none;
+  background: #e8eef8;
+}
+
+.quick-action:disabled {
+  cursor: not-allowed;
+  opacity: .38;
+}
+
+.quick-action-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.quick-more-menu {
+  position: absolute;
+  right: 4px;
+  bottom: calc(100% + 10px);
+  display: flex;
+  width: min(270px, calc(100vw - 32px));
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px;
+  border: 1px solid #d5deeb;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(20, 39, 66, .18);
+}
+
+.quick-more-menu button {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #29415f;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.quick-more-menu button:hover,
+.quick-more-menu button:focus-visible {
+  outline: none;
+  background: #e8eef8;
+}
+
+.quick-more-menu button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+@media print {
+  .quick-action-bar {
+    display: none !important;
+  }
+
+  .app {
+    padding-bottom: 0;
+  }
+}
