@@ -589,6 +589,15 @@ textarea {
   flex: 1;
 }
 
+.version-item-draft {
+  border-color: #aebfda;
+  background: #eaf0f8;
+}
+
+.version-item-draft .current-version-label {
+  color: #8a5817;
+}
+
 .version-actions {
   display: flex;
   flex-shrink: 0;
