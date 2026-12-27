@@ -47,6 +47,7 @@ function App() {
   const [saveFeedback, setSaveFeedback] = useState('');
   const saveInProgress = useRef(false);
   const [dialog, setDialog] = useState(null);
+  const [showQuickMenu, setShowQuickMenu] = useState(false);
 
   useEffect(() => {
     let openedFromViewer = false;
@@ -519,6 +520,16 @@ function App() {
     }
   }
 
+  function handleOpenFilePicker() {
+    document.getElementById('plan-json-file')?.click();
+    setShowQuickMenu(false);
+  }
+
+  function handlePrint() {
+    window.print();
+    setShowQuickMenu(false);
+  }
+
   function handleDownload() {
     if (!data) return;
 
@@ -757,14 +768,6 @@ function App() {
             <button className="button button-secondary" onClick={() => setShowJsonEditor(value => !value)}>
               {showJsonEditor ? 'JSON-Editor schließen' : 'JSON-Editor anzeigen'}
             </button>
-            <div className="primary-actions">
-              <button className="button button-secondary" onClick={handleDownload}>
-                JSON herunterladen
-              </button>
-              <button className="button button-primary" onPointerDown={handleSave} onClick={handleSave} disabled={isSaving}>
-                {isSaving ? 'Speichern …' : 'Lokal speichern'}
-              </button>
-            </div>
             <p className="save-feedback" role="status" aria-live="polite">{saveFeedback}</p>
           </section>
 
@@ -836,6 +839,58 @@ function App() {
           Verbesserung vorschlagen oder Fehler melden
         </a>
       </footer>
+
+      <nav className="quick-action-bar" aria-label="Hauptmenü">
+        <button
+          className="quick-action"
+          type="button"
+          onPointerDown={handleSave}
+          onClick={handleSave}
+          disabled={!data || isSaving}
+          aria-label="Lokal speichern"
+        >
+          <span className="quick-action-icon" aria-hidden="true">↧</span>
+          <span>{isSaving ? 'Speichern …' : 'Speichern'}</span>
+        </button>
+        <button
+          className="quick-action"
+          type="button"
+          onClick={handleOpenViewer}
+          disabled={!data}
+        >
+          <span className="quick-action-icon" aria-hidden="true">◉</span>
+          <span>Visualisieren</span>
+        </button>
+        <button
+          className="quick-action"
+          type="button"
+          onClick={handlePrint}
+          disabled={!data}
+        >
+          <span className="quick-action-icon" aria-hidden="true">▤</span>
+          <span>Drucken</span>
+        </button>
+        <button
+          className="quick-action"
+          type="button"
+          aria-expanded={showQuickMenu}
+          aria-controls="quick-more-menu"
+          onClick={() => setShowQuickMenu(value => !value)}
+        >
+          <span className="quick-action-icon" aria-hidden="true">⋯</span>
+          <span>Mehr</span>
+        </button>
+        {showQuickMenu && (
+          <div className="quick-more-menu" id="quick-more-menu">
+            <button type="button" onClick={handleOpenFilePicker}>Datei öffnen</button>
+            <button type="button" onClick={() => { handleExampleLoad(); setShowQuickMenu(false); }}>Beispiel laden</button>
+            <button type="button" onClick={() => { handleDownload(); setShowQuickMenu(false); }} disabled={!data}>JSON herunterladen</button>
+            <button type="button" onClick={() => { setShowJsonEditor(value => !value); setShowQuickMenu(false); }} disabled={!data}>
+              {showJsonEditor ? 'JSON-Editor schließen' : 'JSON-Editor anzeigen'}
+            </button>
+          </div>
+        )}
+      </nav>
 
     </main>
   );
