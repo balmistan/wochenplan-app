@@ -1006,7 +1006,6 @@ function App() {
         <button
           className="quick-action"
           type="button"
-          onPointerDown={handleSave}
           onClick={handleSave}
           disabled={!data || isSaving}
           aria-label="Lokal speichern"
