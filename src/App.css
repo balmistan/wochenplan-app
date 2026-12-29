@@ -1998,3 +1998,12 @@ body {
 @media print {
   .save-toast { display: none !important; }
 }
+
+/* Give the help card consistent inner spacing and vertically center its action. */
+.editor-help {
+  padding: 16px 18px;
+}
+
+.editor-help-heading {
+  align-items: center;
+}
