@@ -57,6 +57,12 @@ function App() {
   const saveInProgress = useRef(false);
   const [dialog, setDialog] = useState(null);
   const [showQuickMenu, setShowQuickMenu] = useState(false);
+  const [activeDisclosure, setActiveDisclosure] = useState(null);
+
+  function toggleDisclosure(section, event) {
+    event.preventDefault();
+    setActiveDisclosure(current => current === section ? null : section);
+  }
 
   useEffect(() => {
     let openedFromViewer = false;
@@ -745,13 +751,16 @@ function App() {
         onDelete={handleDeleteVersion}
       />
 
-      <PrivacyNotice />
+      <PrivacyNotice
+        isOpen={activeDisclosure === "privacy"}
+        onToggle={event => toggleDisclosure("privacy", event)}
+      />
 
 
       {data && (
         <>
-          <details className="compact-disclosure">
-            <summary>
+          <details className="compact-disclosure" open={activeDisclosure === "general"}>
+            <summary onClick={event => toggleDisclosure("general", event)}>
               <span>
                 <strong>Version und Arbeitsort</strong>
                 <small>Selten benötigte allgemeine Angaben</small>
@@ -781,6 +790,14 @@ function App() {
             </section>
           </details>
 
+          <details className="compact-disclosure table-disclosure" open={activeDisclosure === "tables"}>
+            <summary onClick={event => toggleDisclosure("tables", event)}>
+              <span>
+                <strong>Tabellen bearbeiten</strong>
+                <small>Tagesauswahl, Tabelleninformationen und Aufgaben bearbeiten</small>
+              </span>
+            </summary>
+            <div className="compact-disclosure-content">
           <section className="toolbar panel">
             <DaySelector
               availableDays={availableDays}
@@ -905,9 +922,11 @@ function App() {
               />
             )}
           </section>
+            </div>
+          </details>
 
-          <details className="compact-disclosure">
-            <summary>
+          <details className="compact-disclosure" open={activeDisclosure === "zielbild"}>
+            <summary onClick={event => toggleDisclosure("zielbild", event)}>
               <span>
                 <strong>Zielbilder bearbeiten</strong>
                 <small>{Object.keys(data.zielbild ?? {}).length} Einträge</small>
