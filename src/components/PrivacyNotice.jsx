@@ -1,7 +1,7 @@
-export default function PrivacyNotice() {
+export default function PrivacyNotice({ isOpen, onToggle }) {
   return (
-    <details className="compact-disclosure privacy-disclosure">
-      <summary>
+    <details className="compact-disclosure privacy-disclosure" open={isOpen}>
+      <summary onClick={onToggle}>
         <span>
           <strong>Datenschutz und lokale Speicherung</strong>
           <small>Informationen zur Verarbeitung und Sicherung deiner Daten</small>
